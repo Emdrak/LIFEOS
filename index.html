@@ -447,7 +447,20 @@ h3.cap1,.row-title.cap1{display:block}
 
 /* Analyse */
 .insights{display:flex;flex-direction:column;gap:8px}
-.insight{background:var(--raised);border-radius:var(--r-md);box-shadow:var(--shadow);padding:14px 16px;border-left:3px solid var(--accent)}
+.panel.insights{gap:0;padding:2px 16px}
+.insight{padding:14px 0}
+.insight + .insight{border-top:1px solid var(--line)}
+.ins-hab{padding:14px 16px;margin-top:8px}
+.ih-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:14.5px;margin-bottom:10px}
+.ih-head span{font-weight:400;font-size:12px;color:var(--faint)}
+.ih-row{display:grid;grid-template-columns:minmax(0,1fr) 34% 44px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.ih-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ih-row b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.ih-bar{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--line) 85%,transparent);overflow:hidden}
+.ih-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--dial-hi))}
+.ih-row.low .ih-bar i{background:#E0915A}
+.ih-row.low b{color:#E0915A}
+.ins-hab .basis{margin-top:8px;font-size:12px;color:var(--faint)}
 .insight p{margin:0}
 .insight .basis{font-size:12px;color:var(--faint);margin-top:4px}
 .waiting{font-size:13px;color:var(--muted);padding:2px 2px}
@@ -471,13 +484,15 @@ h3.cap1,.row-title.cap1{display:block}
 .medal-strip .disc{width:44px;height:44px;font-size:18px;flex-shrink:0}
 
 /* 90 jours */
-.cycle-card{background:var(--ink);color:var(--bg);border-radius:var(--r-lg);padding:18px;display:block;width:100%;text-align:left;margin-bottom:16px}
-.cycle-card .sub{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.cycle-card{background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 17%,var(--raised)),var(--raised) 70%);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:18px;display:block;width:100%;text-align:left;margin-bottom:16px}
+.cycle-card .sub{color:var(--muted)}
 .cycle-card .big{font-family:var(--serif);font-size:30px;line-height:1.1;margin:2px 0 10px}
-.cycle-card .bar{background:color-mix(in srgb,var(--bg) 22%,transparent)}
-.cycle-card .bar > i{background:var(--bg)}
+.cycle-card .bar{background:color-mix(in srgb,var(--line) 85%,transparent)}
 .cycle-goals{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:13.5px}
-.cycle-goals div{display:grid;grid-template-columns:1fr 40px;gap:10px}
+.cycle-goals div{display:grid;grid-template-columns:1fr 44px 38px;gap:10px;align-items:center}
+.cycle-goals span:first-child{color:var(--muted);line-height:1.3}
+.cg-bar{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--line) 85%,transparent);overflow:hidden}
+.cg-bar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
 .cycle-goals span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .weeks{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;align-items:end;height:64px;margin-top:10px}
 .weeks button{border-radius:4px 4px 2px 2px;background:var(--accent);min-height:4px;position:relative}
@@ -510,7 +525,7 @@ h3.cap1,.row-title.cap1{display:block}
 .pin-input{letter-spacing:.6em;text-align:center;font-size:22px}
 
 /* Objectifs des semaines */
-.linkish{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-align:left;margin-top:2px}
+.linkish{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-align:left;margin-top:2px;padding:6px 2px;margin-block:-6px}
 .dial{display:block}
 .wg-date small{font-size:10.5px;color:var(--accent);margin-top:3px;font-weight:600}
 .wg-link{font-style:normal;color:var(--accent);margin-right:3px}
@@ -548,7 +563,9 @@ h3.cap1,.row-title.cap1{display:block}
 .ob-chips .chip{height:38px;padding:0 14px;font-size:14px}
 .today-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--serif);font-size:21px;display:grid;place-items:center;flex-shrink:0;margin-top:4px}
-.pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pills{display:flex;gap:7px;margin:14px -4px 0;padding:2px 4px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills .pill{flex-shrink:0}
 .pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:var(--raised);box-shadow:var(--shadow);font-size:13px;color:var(--muted)}
 .pill b{color:var(--ink);font-weight:600}
 .pill-bar{width:42px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
@@ -623,6 +640,8 @@ h3.cap1,.row-title.cap1{display:block}
 @keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
 @keyframes msgLine{from{opacity:0;transform:translateY(6px)}}
 .nora-chips{animation:msgLine .5s var(--spring) .55s both}
+.nora-topic{margin-top:14px}
+.nora-topic .nt-h{font-size:12px;font-weight:600;color:var(--faint);margin:0 0 7px 2px}
 .nora-hello{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .nora-av{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-family:var(--serif);font-size:19px}
 .typing{display:flex;gap:5px;padding:14px 16px}
@@ -805,7 +824,7 @@ body.focus-on{overflow:hidden}
 .row.swiping{position:relative;z-index:1;background:var(--raised);border-radius:var(--r-md);will-change:transform}
 .row.swipe-release{transition:transform .38s var(--spring),opacity .25s ease}
 .head-acts{display:flex;align-items:center;gap:8px;margin-top:2px}
-.head-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--raised);box-shadow:var(--shadow);color:var(--muted)}
+.head-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--raised);box-shadow:var(--shadow);color:var(--muted)}
 .head-ic svg{width:19px;height:19px}
 .head-ic:active{transform:scale(.92)}
 .head-acts .avatar-btn{margin-top:0}
@@ -936,7 +955,6 @@ main .row.task{touch-action:pan-y}
 /* barres : plus rondes, en dégradé */
 .bar{height:7px;border-radius:4px;background:color-mix(in srgb,var(--line) 85%,transparent)}
 .bar > i{border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--dial-hi));transition:width .7s cubic-bezier(.2,.8,.2,1)}
-.cycle-card .bar > i{background:var(--bg)}
 /* progression de la journée : segments arrondis qui se remplissent */
 .ticks{gap:4px;height:8px}
 .ticks i{border-radius:4px;background:color-mix(in srgb,var(--line) 85%,transparent);transition:background .4s ease}
@@ -1122,7 +1140,8 @@ main .row.task{touch-action:pan-y}
 .mf-row.down .mf-v{color:var(--muted)}
 .mf-row.down .mf-bars i:first-child{background:color-mix(in srgb,var(--ink) 62%,transparent)}
 .mood-entry .me-week{display:flex;gap:4px;margin-top:9px}
-.mood-entry .me-week i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1.2px dashed var(--line)}
+.mood-entry .me-week i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.mood-entry .me-week i.lv0::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--line)}
 .mood-entry .me-week i:not(.lv0){border:0;color:color-mix(in srgb,#C9922E var(--ml),var(--muted))}
 .mood-entry .me-week svg{width:20px;height:20px;color:inherit}
 
@@ -1402,6 +1421,49 @@ body.tour-open{overflow:hidden}
 .go .tvd-chips span{animation:popIn .5s calc(.6s + var(--i) * .14s) cubic-bezier(.2,.9,.25,1) both}
 @media (max-height:680px){.tour-vis{height:34vh;margin-bottom:18px}.tv{transform:scale(.88)}.tour-t{font-size:32px}.tour-d{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.tour,.go .tv,.go .tv-row,.go .tvh-tile,.go .tvd-chips span,.go .tvp-chips span,.tour-slide.go .tour-t,.tour-slide.go .tour-d{animation:none!important;opacity:1;transform:none}.tour-slide .tour-t,.tour-slide .tour-d,.tour-slide .tv,.tour-slide .tv-row,.tour-slide .tvh-tile,.tour-slide .tvn-bub{opacity:1;transform:none}.go .tvn-msg{display:block;opacity:1;animation:none}.go .tvn-dots{display:none}}
+
+/* ---------- Nouvelle tâche ---------- */
+.nt .nt-title{height:56px;font-size:18px;font-weight:500;padding:0 16px;border-radius:var(--r-md)}
+.nt .nt-sec{margin-top:16px}
+.nt-pick{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px}
+.nt-pick svg{width:15px;height:15px}
+.nt-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;border:0}
+.nt-eff label{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.eff-ic{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.eff-ic i{width:3px;border-radius:1.5px;background:currentColor;opacity:.28}
+.eff-ic i:nth-child(1){height:5px}.eff-ic i:nth-child(2){height:8.5px}.eff-ic i:nth-child(3){height:12px}
+.eff-ic i.on{opacity:1}
+.dom-chips{display:flex;flex-wrap:wrap;gap:7px}
+.dom-add{display:inline-flex;align-items:center;gap:5px;border-style:dashed;color:var(--muted)}
+.dom-add svg{width:14px;height:14px}
+.dom-add[hidden]{display:none}
+.dom-new{display:flex;gap:6px;flex:1 1 100%;animation:ntIn .3s cubic-bezier(.2,.8,.2,1) both}
+.dom-new .input{height:36px;font-size:14px;flex:1;min-width:0}
+.nt-dom{position:relative;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.nt-dom input{position:absolute;opacity:0;pointer-events:none}
+.nt-dom i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.nt-dom:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nt-top{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--line);cursor:pointer;transition:background-color .2s,border-color .2s}
+.nt-top input{position:absolute;opacity:0;pointer-events:none}
+.nt-top b{display:block;font-size:14.5px;font-weight:600}
+.nt-top small{display:block;font-size:12.5px;color:var(--faint);margin-top:1px}
+.nt-star{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--faint);flex-shrink:0;transition:transform .35s var(--spring),color .2s,background-color .2s}
+.nt-star svg{width:17px;height:17px}
+.nt-top:has(input:checked){border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--accent-soft)}
+.nt-top:has(input:checked) .nt-star{color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent);transform:scale(1.08)}
+.nt-top:has(input:checked) .nt-star svg{fill:currentColor}
+.nt-top:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.nt-more{margin-top:14px;border-top:1px solid var(--line)}
+.nt-more summary{list-style:none;display:flex;align-items:baseline;gap:8px;padding:14px 0 6px;font-weight:600;font-size:14.5px;cursor:pointer}
+.nt-more summary::-webkit-details-marker{display:none}
+.nt-more summary small{font-weight:400;font-size:12.5px;color:var(--faint)}
+.nt-more summary::after{content:"";margin-left:auto;align-self:center;width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--spring)}
+.nt-more[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.nt-more[open] > .field{animation:ntIn .35s cubic-bezier(.2,.8,.2,1) both}
+.nt-more[open] > .field:nth-of-type(2){animation-delay:.04s}.nt-more[open] > .field:nth-of-type(3){animation-delay:.08s}
+@keyframes ntIn{from{opacity:0;transform:translateY(-6px)}}
+.nt-dur input[type=number]{flex:1;min-width:96px;width:auto}
+@media (prefers-reduced-motion:reduce){.nt-more[open] > .field{animation:none}}
 </style>
 </head>
 <body>
@@ -2001,8 +2063,8 @@ function insights(){
     const r = habitRateRange([h], addDays(t,-29), t);
     if (r.sch < 14) continue;
     habitChecked = true;
-    if (r.rate >= 80) out.push({ text:`Ton habitude « ${h.name} » est respectée ${r.rate} % du temps.`, basis:`${r.sch} jours prévus sur 30 jours` });
-    else if (r.rate <= 50) out.push({ text:`Ton habitude « ${h.name} » n'est tenue que ${r.rate} % du temps.`, basis:`${r.sch} jours prévus sur 30 jours` });
+    if (r.rate >= 80) out.push({ text:`Ton habitude « ${h.name} » est respectée ${r.rate} % du temps.`, basis:`${r.sch} jours prévus sur 30 jours`, h:{id:h.id, name:h.name, rate:r.rate} });
+    else if (r.rate <= 50) out.push({ text:`Ton habitude « ${h.name} » n'est tenue que ${r.rate} % du temps.`, basis:`${r.sch} jours prévus sur 30 jours`, h:{id:h.id, name:h.name, rate:r.rate, low:true} });
   }
   if (!habitChecked) wait.push("Habitudes : il faut au moins 14 jours prévus pour une habitude");
 
@@ -2536,6 +2598,7 @@ document.addEventListener("visibilitychange", () => {
 
 /* ---------- 7. VUES ---------- */
 const ICON = {
+  hourglass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11M6.5 21h11M7.5 3v3.2c0 1.6.8 3 2.1 3.9L12 12l2.4-1.9c1.3-.9 2.1-2.3 2.1-3.9V3M7.5 21v-3.2c0-1.6.8-3 2.1-3.9L12 12l2.4 1.9c1.3.9 2.1 2.3 2.1 3.9V21"/></svg>',
   today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   goals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg>',
   habits:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 3v3M16 3v3M8.5 14.5l2 2 4-4"/></svg>',
@@ -2584,6 +2647,15 @@ function weekItemRow(ws, it){
     <div class="row-main" style="cursor:default"><div class="row-title">${esc(it.title)}</div>${meta?`<div class="meta"><span>${meta}</span></div>`:""}</div>
     ${past && !it.done && !it.carriedTo ? `<button class="btn sm" data-act="carryWeekItem" data-w="${ws}" data-id="${it.id}">Reporter</button>` : ""}
     <button class="icon-btn" data-act="delWeekItem" data-w="${ws}" data-id="${it.id}" aria-label="Supprimer">${ICON.x}</button></div>`;
+}
+// Objectifs d'une semaine en liste à cocher (Aujourd'hui et Objectifs)
+function weekSection(ws, title){
+  const it = weekItems(ws), d = it.filter(i => i.done).length;
+  let free = 0; while (it.some(i => i.slot === free)) free++;
+  return `<section class="section"><div class="section-head"><h2>${title} <span class="count">${it.length ? `${d}/${it.length}` : ""}</span></h2><button class="btn sm ghost" data-act="nav" data-view="weeks" style="padding:0">Tableau</button></div>
+    <div class="panel list">${it.map(i => `<div class="row ${i.done ? "done" : ""} ${S._pop === i.id ? "pop" : ""}"><button class="check" data-act="toggleWeekItem" data-w="${ws}" data-id="${i.id}" aria-pressed="${!!i.done}" aria-label="${esc(i.title)}">${ICON.check}</button>
+      <div class="row-main" data-act="weekCell" data-w="${ws}" data-slot="${i.slot}"><div class="row-title">${esc(i.title)}</div>${i.goalId && S.goals[i.goalId] ? `<div class="meta"><span>Pour : ${esc(S.goals[i.goalId].title)}</span></div>` : ""}</div></div>`).join("")}
+      ${it.length < WEEK_SLOTS ? `<button class="collapse-btn" data-act="weekCell" data-w="${ws}" data-slot="${free}">${it.length ? "Ajouter un objectif" : "Fixe-toi 1 à 4 objectifs pour cette semaine"}</button>` : ""}</div></section>`;
 }
 function weekGridRow(ws){
   const cur = weekStart(today()), items = weekItems(ws), a = parseKey(ws), b = parseKey(addDays(ws,6));
@@ -2671,6 +2743,26 @@ function applyTheme(){
   if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th);
   else document.documentElement.removeAttribute("data-theme");
   applyAccent();
+}
+// Domaines en puces : toutes visibles (sur plusieurs lignes), et « Nouveau » pour en créer un sans quitter la fiche
+const DOM_PALETTE = ["#2FB5A8","#F2994A","#A0C95C","#C77DFF","#5B8DEF","#F25F5C","#E3B341","#B07A5A","#8A8F98"];
+const domChip = (x, on) => `<label class="chip nt-dom"><input type="radio" name="domainId" value="${esc(x.id)}" ${on ? "checked" : ""}><i style="background:${esc(x.color)}"></i>${esc(x.name)}</label>`;
+function domainChips(sel){
+  const doms = S.profile.domains || [];
+  return `<div class="dom-chips" role="radiogroup" aria-label="Domaine"><label class="chip nt-dom"><input type="radio" name="domainId" value="" ${sel ? "" : "checked"}>Aucun</label>${doms.map(x => domChip(x, x.id === sel)).join("")}<button type="button" class="chip dom-add" data-act="domNew">${ICON.plus}Nouveau</button></div>`;
+}
+function domAddInline(box){
+  const inp = box.querySelector(".dom-new input"), name = (inp?.value || "").trim();
+  if (!name){ inp?.focus(); return; }
+  const used = new Set((S.profile.domains || []).map(d => (d.color || "").toLowerCase()));
+  const color = DOM_PALETTE.find(c => !used.has(c.toLowerCase())) || DOM_PALETTE[(S.profile.domains || []).length % DOM_PALETTE.length];
+  M.addDomain(name, color);
+  const d = S.profile.domains[S.profile.domains.length - 1];
+  box.querySelector(".dom-new").remove();
+  box.querySelector(".dom-add").insertAdjacentHTML("beforebegin", domChip(d, true));
+  box.querySelector(".dom-add").hidden = false;
+  box.querySelector(`input[value="${CSS.escape(d.id)}"]`).checked = true;
+  toast(`Domaine « ${d.name} » ajouté`);
 }
 function domainOptions(sel, emptyLabel = "Aucun domaine"){
   return `<option value="">${emptyLabel}</option>` + S.profile.domains.map(d => `<option value="${esc(d.id)}" ${d.id===sel?"selected":""}>${esc(d.name)}</option>`).join("");
@@ -2870,6 +2962,20 @@ function habitIconSync(form){
 }
 document.addEventListener("input", e => { if (e.target && e.target.id === "h-n") habitIconSync(e.target.form); });
 document.addEventListener("change", e => { const t = e.target; if (t && t.name === "icon" && t.form && t.form.dataset.form === "habit") t.form.dataset.iconTouched = "1"; });
+// Nouvelle tâche : un autre jour choisi dans le calendrier, ou une durée tapée à la main
+document.addEventListener("change", e => {
+  const t = e.target; if (!t || !t.closest) return;
+  const pick = t.closest(".nt-pick");
+  if (pick){ if (!t.value || t.value < today()) t.value = today();
+    const isOther = t.value !== today() && t.value !== addDays(today(), 1);
+    pick.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === pick ? isOther : c.dataset.d === (t.value === today() ? "0" : "1") && !isOther));
+    pick.querySelector("span").textContent = isOther ? fmtShort(t.value) : "Autre jour"; }
+  if (t.name === "duration" && t.closest(".nt-dur")) t.closest(".nt-dur").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.m === t.value));
+});
+document.addEventListener("keydown", e => { const i = e.target && e.target.closest && e.target.closest(".dom-new input"); if (!i) return;
+  if (e.key === "Enter"){ e.preventDefault(); domAddInline(i.closest(".dom-chips")); }
+  else if (e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); const box = i.closest(".dom-chips"); box.querySelector(".dom-new").remove(); box.querySelector(".dom-add").hidden = false; } }, true);
+document.addEventListener("click", e => { const i = e.target && e.target.closest && e.target.closest(".nt-pick input"); if (i && i.showPicker) { try { i.showPicker(); } catch(_){} } });
 
 /* Case d'habitude sur Aujourd'hui : on touche la case entière pour cocher (ou ajouter 1) */
 function habitTile(h, k){
@@ -2939,7 +3045,7 @@ function viewToday(){
       : `<i class="on" style="flex:${doneCount}"></i><i style="flex:${items.length-doneCount}"></i>`) : `<i></i>`;
   const qa = S.ui.qa; if (qa.date && qa.date < k) qa.date = "";
   const qDate = qa.date || k;
-  const placeholder = qDate === k ? "Ajouter une tâche pour aujourd'hui" : qDate === addDays(k,1) ? "Ajouter une tâche pour demain" : `Ajouter une tâche pour le ${fmtShort(qDate)}`;
+  const placeholder = qDate === k ? "Nouvelle tâche…" : qDate === addDays(k,1) ? "Tâche pour demain…" : `Tâche pour le ${fmtShort(qDate)}…`;
   const hr = new Date().getHours();
   const hello = (hr < 5 ? "Bonne nuit" : hr < 18 ? "Bonjour" : "Bonsoir") + (S.profile.name ? `, ${esc(S.profile.name)}` : "");
   const j = S.journal[k];
@@ -2996,13 +3102,12 @@ function viewToday(){
   <div class="sky" style="${skyStyle(score)}" aria-hidden="true"></div>
   <header class="today-head">
     <div><div class="sub dateline">${esc(fmtLong(k))}</div><h1>${hello}</h1></div>
-    <div class="head-acts"><button class="head-ic" data-act="search" aria-label="Rechercher">${ICON.search}</button><button class="avatar-btn" data-act="nav" data-view="profile" aria-label="Profil">${esc((S.profile.name || "?").trim().charAt(0).toUpperCase() || "?")}</button></div>
+    <div class="head-acts"><button class="head-ic" data-act="focusOpen" aria-label="Focus">${ICON.timer}</button><button class="head-ic" data-act="search" aria-label="Rechercher">${ICON.search}</button><button class="avatar-btn" data-act="nav" data-view="profile" aria-label="Profil">${esc((S.profile.name || "?").trim().charAt(0).toUpperCase() || "?")}</button></div>
   </header>
   <div class="pills">
     <button class="pill" data-act="nav" data-view="profile"><b>Niveau ${lv.L}</b><span class="pill-bar"><i style="width:${Math.round(lv.into/lv.need*100)}%"></i></span></button>
     <button class="pill pill-streak ${score >= 50 ? "lit" : ""}" data-act="scoreInfo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.3-5.4 3.6-7.6.3 1.7 1.2 2.9 2.3 3.4-.2-2.9 1.1-5.6 3.4-7.6.3 3 1.6 4.6 3 6.4 1 1.3 1.7 2.8 1.7 4.8 0 4-2.6 6.8-7.5 6.8z"/></svg><b>${streak} j</b>&nbsp;de série</button>
-    ${cyc ? `<button class="pill" data-act="nav" data-view="cycle"><b>J${cycleDay(cyc)}</b>&nbsp;sur 90</button>` : ""}
-    <button class="pill pill-focus" data-act="focusOpen">${ICON.timer}${focusMinutes(k) ? `<b>${fmtMin(focusMinutes(k))}</b>&nbsp;de focus` : "<b>Focus</b>"}</button>
+    ${cyc ? `<button class="pill" data-act="nav" data-view="cycle"><b>J${cycleDay(cyc)}</b>&nbsp;/ 90</button>` : ""}
   </div>
   <section class="hero" aria-label="Score du jour">
     <button class="dial" data-act="scoreInfo" aria-label="Comment est calculé le score">
@@ -3026,7 +3131,7 @@ function viewToday(){
   <form class="quick" id="quickAdd" autocomplete="off">
     <div class="quick-line">
       <input name="title" placeholder="${esc(placeholder)}" aria-label="Nouvelle tâche" maxlength="140">
-      <button type="button" class="icon-btn" data-act="toggleQuick" aria-label="Options" aria-expanded="${S.ui.quickOpen}">${ICON.sliders}</button>
+      <button type="button" class="icon-btn" data-act="toggleQuick" aria-label="Plus d'options">${ICON.sliders}</button>
       <button type="submit" class="btn primary sm">Ajouter</button>
     </div>
     <div class="quick-opts" ${S.ui.quickOpen?"":"hidden"}>
@@ -3072,15 +3177,10 @@ function viewToday(){
     <div class="section-head"><h2>Objectifs du jour</h2><span class="count">${dayGoals.filter(g => isRecurring(g) ? periodState(g,k).done : g.done).length}/${dayGoals.length}</span></div>
     <div class="panel list">${dayGoals.map(goalRow).join("")}</div></section>` : ""}
 
-  ${(() => { if (hh.weekgoals) return ""; const ws = weekStart(k), it = weekItems(ws).slice().sort((a, b) => a.slot - b.slot), d = it.filter(i => i.done).length;
-    let free = 0; while (it.some(i => i.slot === free)) free++;
-    return `<section class="section"><div class="section-head"><h2>Objectifs de la semaine <span class="count">${it.length ? `${d}/${it.length}` : ""}</span></h2><button class="btn sm ghost" data-act="nav" data-view="weeks" style="padding:0">Tableau</button></div>
-      <div class="panel list">${it.map(i => `<div class="row ${i.done ? "done" : ""} ${S._pop === i.id ? "pop" : ""}"><button class="check" data-act="toggleWeekItem" data-w="${ws}" data-id="${i.id}" aria-pressed="${!!i.done}" aria-label="${esc(i.title)}">${ICON.check}</button>
-        <div class="row-main" data-act="weekCell" data-w="${ws}" data-slot="${i.slot}"><div class="row-title">${esc(i.title)}</div>${i.goalId && S.goals[i.goalId] ? `<div class="meta"><span>Pour : ${esc(S.goals[i.goalId].title)}</span></div>` : ""}</div></div>`).join("")}
-        ${it.length < WEEK_SLOTS ? `<button class="collapse-btn" data-act="weekCell" data-w="${ws}" data-slot="${free}">${it.length ? "Ajouter un objectif" : "Fixe-toi 1 à 4 objectifs pour cette semaine"}</button>` : ""}</div></section>`; })()}
+  ${hh.weekgoals ? "" : weekSection(weekStart(k), "Objectifs de la semaine")}
 
   ${cyc && !hh.cycle ? `<section class="section"><button class="card-btn" data-act="nav" data-view="cycle">
-      <div class="grow"><div class="t">Mode 90 jours, jour ${cycleDay(cyc)}</div><div class="sub">Semaine ${cycleWeekOf(cyc, k)} sur 13${cyc.actions.length?`, actions de la semaine à ${val(cycleWeekRate(cyc, cycleWeekOf(cyc,k)))} %`:""}</div></div>${ICON.right}</button></section>` : ""}
+      <div class="grow"><div class="t">Mode 90 jours, jour ${cycleDay(cyc)}</div><div class="sub">Semaine ${cycleWeekOf(cyc, k)} sur 13${cyc.actions.length?`, actions de la semaine à ${val(cycleWeekRate(cyc, cycleWeekOf(cyc,k)))}&nbsp;%`:""}</div></div>${ICON.right}</button></section>` : ""}
 
   ${(() => { if (Number(k.slice(8)) > 6) return ""; const d = parseKey(monthStart(k)); d.setMonth(d.getMonth() - 1); const pm = dkey(d);
     if (S.profile.recapSeen === pm.slice(0,7) || avgInfo(pm, monthEnd(pm)).n < 5) return "";
@@ -3243,7 +3343,7 @@ function cdRow(){
 function cdSheet(id){
   const c = id ? countdowns().find(x => x.id === id) : null, t0 = today();
   openSheet(`<h3>${c ? "Compte à rebours" : "Nouveau compte à rebours"}</h3><form data-form="cd" data-id="${id || ""}" autocomplete="off">
-    <div class="field"><label for="cd-t">Quoi ?</label><input id="cd-t" class="input" name="title" required maxlength="40" value="${esc(c?.title || "")}" placeholder="Ex. Exam de maths, vacances, anniversaire"></div>
+    <div class="field"><label for="cd-t">Quoi ?</label><input id="cd-t" class="input" name="title" required maxlength="40" value="${esc(c?.title || "")}" placeholder="Ex. Vacances, exam, anniversaire"></div>
     <div class="field"><label for="cd-d">Quand ?</label><input id="cd-d" type="date" class="input" name="date" min="${t0}" value="${esc(c?.date || "")}" required></div>
     <div class="field"><span class="label">Couleur</span><div class="cd-colors">${CD_COLORS.map((col, i) => `<label><input type="radio" name="color" value="${i}" ${(c ? c.color || 0 : 0) === i ? "checked" : ""}><i style="background:${col}" aria-label="Couleur ${i + 1}"></i></label>`).join("")}</div></div>
     ${sheetFooter(c ? "cdDel" : null, id || "", c ? "Enregistrer" : "Créer")}</form>`);
@@ -3298,7 +3398,7 @@ function viewGoals(){
       <div class="sub">Mode 90 jours, semaine ${cycleWeekOf(cyc, today())} sur 13</div>
       <div class="big">Jour ${day} sur 90</div>
       <div class="bar"><i style="width:${Math.round(day/90*100)}%"></i></div>
-      <div class="cycle-goals">${cyc.goalIds.map(id => S.goals[id]).filter(Boolean).map(g => `<div><span>${esc(g.title)}</span><span>${goalProgress(g)} %</span></div>`).join("")}</div>
+      <div class="cycle-goals">${cyc.goalIds.map(id => S.goals[id]).filter(Boolean).map(g => { const gp = goalProgress(g); return `<div><span>${esc(g.title)}</span><i class="cg-bar"><i style="width:${gp}%"></i></i><span>${gp}&nbsp;%</span></div>`; }).join("")}</div>
     </button>`; })()
     : `<button class="cycle-card" data-act="newCycle" style="margin-bottom:10px"><div class="sub">Mode 90 jours</div><div class="big">Choisis tes 3 grands objectifs</div><div class="sub">LifeOS les découpe en étapes et en actions hebdomadaires sur 13 semaines, puis te fait un bilan à la fin.</div></button>`;
   const ninety = byDate(all.filter(g => !g.done && g.horizon === "90j" && !(cyc && cyc.goalIds.includes(g.id))));
@@ -3312,9 +3412,7 @@ function viewGoals(){
   <section class="section"><div class="section-head"><h2>90 jours</h2></div>${cycleCard}
     ${ninety.length ? `<div class="panel list">${ninety.map(goalBtn).join("")}</div>` : ""}</section>
   ${group("mois", "Ce mois-ci", "Aucun objectif pour ce mois. Choisis 1 à 3 choses qui comptent vraiment.")}
-  <section class="section"><div class="section-head"><h2>Cette semaine</h2><span class="count">${wi.length ? `${wd}/${wi.length}` : ""}</span></div>
-    <div class="wgrid">${weekGridRow(cur)}</div>
-    <button class="collapse-btn" data-act="nav" data-view="weeks">Ouvrir le tableau des semaines</button></section>
+  ${weekSection(cur, "Cette semaine")}
   ${legacy.length ? `<section class="section"><div class="section-head"><h2>Quotidiens et hebdo</h2></div><div class="panel list">${legacy.map(goalBtn).join("")}</div></section>` : ""}
   ${done.length ? `<section class="section"><button class="collapse-btn" data-act="toggleDoneGoals" style="padding-left:0">${S.ui.showDoneGoals ? "Masquer" : "Afficher"} les objectifs terminés (${done.length})</button>
     ${S.ui.showDoneGoals ? `<div class="panel list">${done.map(goalBtn).join("")}</div>` : ""}</section>` : ""}`;
@@ -3475,7 +3573,7 @@ function viewProgress(){
   <!--resume-->
   <div class="recap-card">
     <div class="rc-top"><span class="rc-ic">${ICON.spark}</span><div class="grow"><div class="t">Ton récap en story</div><div class="sub">Tes chiffres en plein écran, avec une image à partager.</div></div></div>
-    <div class="rc-btns"><button class="btn sm accent" data-act="recapOpen" data-m="cur">Ce mois-ci</button><button class="btn sm" data-act="recapOpen" data-m="week">${[1,2].includes(parseKey(t).getDay()) ? "Semaine dernière" : "Cette semaine"}</button><button class="btn sm ghost" data-act="recapOpen" data-m="prev">Mois dernier</button><button class="btn sm ${[11,0].includes(parseKey(t).getMonth()) ? "accent" : "ghost"}" data-act="recapOpen" data-m="year">${recapYear() === parseKey(t).getFullYear() ? "Cette année" : `L'année ${recapYear()}`}</button></div>
+    <div class="rc-btns"><button class="btn sm" data-act="recapOpen" data-m="cur">Ce mois-ci</button><button class="btn sm" data-act="recapOpen" data-m="week">${[1,2].includes(parseKey(t).getDay()) ? "Semaine dernière" : "Cette semaine"}</button><button class="btn sm" data-act="recapOpen" data-m="prev">Mois dernier</button><button class="btn sm" data-act="recapOpen" data-m="year">${recapYear() === parseKey(t).getFullYear() ? "Cette année" : `L'année ${recapYear()}`}</button></div>
   </div>
   <div class="kpis">
     <div class="kpi"><b>${val(dayStats(t).score)}</b><span>Score du jour</span></div>
@@ -3490,7 +3588,10 @@ function viewProgress(){
 
   <section class="section">
     <div class="section-head"><h2>Analyse</h2></div>
-    <div class="insights">${ins.out.map(i => `<div class="insight"><p>${esc(i.text)}</p><div class="basis">Basé sur ${esc(i.basis)}</div></div>`).join("")}</div>
+    ${(() => { const hs = ins.out.filter(i => i.h), rest = ins.out.filter(i => !i.h);
+      return `${rest.length ? `<div class="panel insights">${rest.map(i => `<div class="insight"><p>${esc(i.text)}</p><div class="basis">Basé sur ${esc(i.basis)}</div></div>`).join("")}</div>` : ""}
+      ${hs.length ? `<div class="panel ins-hab"><div class="ih-head">Habitudes à surveiller<span>sur 30 jours</span></div>${hs.map(i => `<div class="ih-row ${i.h.low ? "low" : ""}"><span>${esc(i.h.name)}</span><i class="ih-bar"><i style="width:${i.h.rate}%"></i></i><b>${i.h.rate}&nbsp;%</b></div>`).join("")}
+        <div class="basis">${hs.some(i => !i.h.low) ? "Au-dessus de 80 % : solide." : ""}${hs.some(i => i.h.low) ? `${hs.some(i => !i.h.low) ? " " : ""}En dessous de 50 % : à alléger ou à déplacer.` : ""}</div></div>` : ""}`; })()}
     ${ins.out.length ? "" : `<div class="note" style="margin-top:0">Aucune tendance fiable pour l'instant. LifeOS n'affiche une conclusion que quand il y a assez de données.</div>`}
     ${aiVisible() ? `<button class="card-btn" data-act="aiReview" style="margin-top:8px"><div class="grow"><div class="t">Analyse approfondie par ${COACH_NAME}</div><div class="sub">Ce qui marche, ce qui bloque et 3 actions pour la semaine</div></div>${ICON.spark}</button>` : ""}
     ${ins.wait.length ? `<details class="waiting" style="margin-top:8px"><summary>En attente de données (${ins.wait.length})</summary><ul>${ins.wait.map(w => `<li>${esc(w)}</li>`).join("")}</ul></details>` : ""}
@@ -4044,7 +4145,7 @@ function aiFormat(txt){
 /* --- Nora locale : une coach qui tourne sur le téléphone, sans internet ni API ---
    Elle comprend les questions par mots-clés et répond à partir des vraies données. */
 const NORA = {
-  norm: s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " "),
+  norm: s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'\-]/g, " "),
   pick(list){ return list[Math.floor(Math.random() * list.length)]; },
   has(q, words){ return words.some(w => w.length <= 4 ? new RegExp(`(^|[^a-z0-9])${w}([^a-z0-9]|$)`).test(q) : q.includes(w)); },
   pts(x){ return Math.max(1, Math.round(x)); },
@@ -4107,14 +4208,35 @@ const NORA = {
   intents: [
     ["danger", ["suicide","me suicider","envie de mourir","me tuer","plus envie de vivre","en finir","me faire du mal","scarif"]],
     ["who", ["qui es tu","t es qui","tu es qui","es tu une ia","chatgpt","claude","openai","anthropic","quel modele","tu es un robot","comment tu marches","comment tu fonctionnes"]],
-    ["tired", ["fatigu","epuis","creve","stress","deprim","triste","mal au","malade","pas le moral","demotiv","nul","j en peux plus","burn"]],
+    ["quote", ["citation","phrase motivante","motive moi","motive-moi","booste moi","booste-moi","donne moi de la force","encourage moi","encourage-moi","remotive"]],
+    ["newhabit", ["nouvelle habitude","creer une habitude","commencer une habitude","prendre l habitude","ancrer une habitude","tenir une habitude","garder une habitude","comment tenir"]],
+    ["goalhow", ["fixer un objectif","bon objectif","definir un objectif","choisir un objectif","objectif smart","atteindre mes objectifs","atteindre un objectif","me fixer"]],
+    ["countdown", ["compte a rebours","combien de jours","jours avant","jour j","jours restants"]],
+    ["food", ["maigrir","regime","perdre du poids","manger","alimentation","nourriture","repas","grignot","sucre","malbouffe","cuisiner","hydrat","boire plus","boire de l eau"]],
+    ["sleep", ["dormir","dors","sommeil","insomni","endormir","me coucher","couche tard","nuit blanche","me reveiller","reveil","me lever","lever tot","grasse mat"]],
+    ["study", ["revis","exam","partiel","controle","bac","brevet","etudi","apprendre","memoris","retenir","mes cours","devoirs","concours"]],
+    ["stress", ["stress","angoiss","anxi","panique","pression","inquiet","nerveu","boule au ventre","medit","respir","me calmer","detendre","relax"]],
+    ["confidence", ["confiance","timide","timidite","assurance","regard des autres","jugement","complexe","pas a la hauteur","je suis nul","je suis nulle","pas capable","estime de soi","je vaux rien"]],
+    ["screens", ["telephone","portable","ecran","reseaux sociaux","scroll","addict","temps d ecran","trop de temps sur","passe mon temps sur","je passe des heures"]],
+    ["money", ["argent","econom","epargn","budget","depense","sous","thune","fric"]],
+    ["overload", ["pas le temps","deborde","debordee","trop de choses","trop de taches","surcharg","submerg","tout faire","m en sors pas","trop de travail"]],
+    ["reading", ["lire","lecture","livre","bouquin","roman"]],
+    ["sport", ["sport","muscu","entrainement","seance","courir","course a pied","la salle","fitness","calisthenics","pompes","abdos","cardio","m entrainer"]],
+    ["social", ["seul","seule","solitude","mes amis","des amis","me faire des amis","dispute","embrouille","famille","parents","personne ne"]],
+    ["boredom", ["ennui","m ennuie","ennuye","temps libre","rien a faire","idee d activite","quoi faire ce soir","quoi faire ce week"]],
+    ["productivity", ["productif","productive","productivite","efficace","efficacite","travailler mieux","perdre mon temps","perds mon temps","gagner du temps"]],
+    ["discipline", ["discipline","rigueur","constance","constant","constante","serieux","serieuse"]],
+    ["journalq", ["sur quoi ecrire","quoi ecrire","idee de journal","idees de journal","gratitude","reconnaissan"]],
+    ["mood", ["humeur","comment je vais","comment je me sens","mon energie","mon etat"]],
+    ["apphelp", ["comment marche","comment ca marche","a quoi sert","fonctionnalit","comment utiliser","tuto","c est quoi lifeos","explique moi l appli"]],
+    ["tired", ["fatigu","epuis","creve","deprim","triste","mal au","malade","pas le moral","demotiv","nul","j en peux plus","burn","ca va pas","pas trop bien","pas bien","compliqu","difficile","horrible","mauvaise journee","journee pourrie","c est dur","dur en ce moment"]],
     ["focus", ["focus","concentr","pomodoro","minuteur","chrono","timer","deep work"]],
     ["ritual", ["prepare ma journee","preparer ma journee","prepare la journee","preparer la journee","rituel","bilan du soir","routine du soir","routine du matin"]],
     ["recap", ["recap","mon mois","du mois","ce mois","statistique","stats","wrapped"]],
     ["procra", ["procrastin","repousse","flemme","pas envie","motivation","motive","me lancer","commencer","je n arrive pas","bloque","reporte"]],
     ["week", ["semaine","bilan","resume","analyse","comment je progresse","ma progression","ou j en suis"]],
     ["tomorrow", ["demain","organiser","planifier","prevoir","programme","planning"]],
-    ["now", ["maintenant","aujourd hui","quoi faire","par ou","priorit","je fais quoi","que faire","next"]],
+    ["now", ["maintenant","quoi faire","qu est ce que je fais","ce que je dois faire","mes taches du jour","mon programme","je commence par quoi","par ou","priorit","je fais quoi","que faire","next"]],
     ["score", ["score","points","note","100","ameliorer","monter","augmenter"]],
     ["habits", ["habitude","serie","routine","tenir","regularit"]],
     ["goals", ["objectif","but","90 jours","cycle","projet","reve"]],
@@ -4235,8 +4357,328 @@ const NORA = {
     L.push("Si ça dure plusieurs semaines, parles-en à quelqu'un de confiance ou à un médecin.");
     return [L.join("\n\n"), ["Je fais quoi maintenant ?"]];
   },
-  r_unknown(d){ return [`Je ne suis pas sûre d'avoir compris. Je fonctionne sur ton téléphone, sans internet, et je suis faite pour t'aider avec :\n- ton score et quoi faire maintenant\n- le bilan de ta semaine\n- tes habitudes et tes objectifs\n- l'organisation de demain\n- les jours sans motivation`, ["Je fais quoi maintenant ?", "Fais-moi le bilan de ma semaine", "Pourquoi je repousse mes tâches ?"]]; }
+  r_unknown(d){ return [`Je ne suis pas sûre d'avoir compris. Je fonctionne sur ton téléphone, sans internet, alors je comprends surtout des sujets précis :\n- **ta journée** : quoi faire, ton score, demain, ta semaine\n- **tes progrès** : habitudes, objectifs, humeur, comptes à rebours\n- **la vie de tous les jours** : sommeil, sport, téléphone, argent, ennui\n- **la tête** : stress, confiance, motivation, discipline, solitude\n- **les études** : réviser, trop de choses à faire, être efficace\n\nEssaie avec d'autres mots, ou touche une question.`, this.some(["Je dors mal", "Comment mieux réviser ?", "Je stresse", "Comment moins utiliser mon téléphone ?", "J'ai pas confiance en moi", "Je m'ennuie, une idée ?", "Comment économiser de l'argent ?", "Comment être plus discipliné ?"], 3)]; }
 };
+
+// Nora : sujets de la vie de tous les jours (avec tes chiffres quand c'est possible)
+Object.assign(NORA, {
+  hab(re){ return this.snap(true).habits.find(x => re.test(this.norm(x.h.name))) || null; },
+  fac(re){ if (!IDX) buildIndex(); const f = moodFactors(); return [...f.good, ...f.bad].find(x => re.test(this.norm(x.label))) || null; },
+  facLine(f){ return f ? `\n\nD'après ton journal : les jours avec « ${f.label} », ton humeur est en moyenne à **${mf1(f.a)}/10**, contre ${mf1(f.b)} sans.` : ""; },
+  habLine(x){ if (!x || x.rate === null) return ""; return `« ${x.h.name} » est tenue à **${x.rate} %** sur 30 jours${x.streak ? `, série de ${x.streak} j` : ""}.`; },
+  some(list, n){ const a = list.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); },
+
+  r_sleep(d, q){
+    const n = this.norm(q), wake = /lever|reveil|grasse/.test(n), h = this.hab(/couch|dorm|sommeil|lever|reveil|nuit/);
+    const f = this.fac(/dormi/), L = [];
+    if (wake) L.push(`Se lever, ça se prépare la veille. Ce qui marche vraiment :\n- Le réveil **loin du lit**, pour être obligé de te lever\n- Pas de bouton « répéter » : 10 minutes de plus ne reposent pas, elles cassent ton réveil\n- De la lumière tout de suite (volets, lampe) et un verre d'eau\n- Une première action très facile et agréable, prévue la veille\n- La même heure de lever, même le week-end, à 1 h près`);
+    else L.push(`Le sommeil, c'est surtout de la régularité. Ce qui marche vraiment :\n- **Même heure de coucher et de lever**, même le week-end, à 1 h près\n- Écran posé 30 à 60 min avant de dormir, ou au moins luminosité au minimum\n- Pas de café ni de boisson énergisante l'après-midi\n- Chambre fraîche, sombre, calme\n- Si tu ne dors pas au bout de 20 min, lève-toi, lis un peu à faible lumière, puis recouche-toi`);
+    if (h) L.push(this.habLine(h));
+    return [L.join("\n\n") + this.facLine(f) + `\n\nSi tu dors mal depuis plusieurs semaines, parles-en à un médecin.`,
+      [h ? {t:"Ouvrir mes habitudes", act:"nav", view:"habits"} : {t:"Créer une habitude de sommeil", act:"newHabit"}, "Comment moins utiliser mon téléphone ?", "Je stresse"]];
+  },
+  r_study(d){
+    const cd = cdUpcoming().find(c => /exam|partiel|bac|contr|concours|brevet|oral|ds|interro/.test(this.norm(c.title))), L = [];
+    if (cd){ const left = daysBetween(d.t, cd.date); L.push(`Il te reste **${left} jour${left > 1 ? "s" : ""}** avant « ${cd.title} ». ${left >= 14 ? "C'est assez pour réviser sans stress, si tu commences cette semaine." : left >= 5 ? "C'est jouable : une session par jour, pas de jour sans." : "C'est court : concentre-toi sur ce qui tombe le plus souvent."}`); }
+    L.push(`Les méthodes qui marchent le mieux :\n- **Te tester** au lieu de relire : cache ta fiche et réponds de mémoire, c'est là que tu retiens\n- **Revoir à J+1, J+3, J+7** : trois passages espacés valent mieux qu'une longue séance\n- Des sessions de **25 à 45 min**, puis 5 à 10 min de pause\n- Téléphone dans une autre pièce, pas juste retourné\n- Le chapitre le plus dur en premier, quand tu es frais\n- Expliquer à voix haute comme si tu faisais cours : si tu bloques, c'est à revoir`);
+    const mom = d.ins.find(i => /matin|après-midi|soir/.test(i.text)); if (mom) L.push(`D'après tes données : ${mom.text}`);
+    return [L.join("\n\n"), [{t:"Lancer une session de focus", act:"focusOpen"}, cd ? "Aide-moi à organiser demain" : {t:"Créer un compte à rebours d'exam", act:"cdNew"}, "Je stresse"]];
+  },
+  r_stress(d){
+    const f = this.fac(/stress/), L = [`Le stress dit que quelque chose compte pour toi. On va le rendre plus petit.`];
+    L.push(`Tout de suite, 2 minutes :\n- Inspire par le nez pendant **4 secondes**, expire lentement pendant **6 secondes**\n- Recommence 10 fois. L'expiration longue calme vraiment le corps`);
+    L.push(`Ensuite :\n- Écris tout ce qui te stresse, en vrac\n- À côté de chaque point, note **une** petite action possible, ou « ça ne dépend pas de moi »\n- Fais la plus petite action aujourd'hui\n- Bouge 10 minutes, même une marche`);
+    if (d.energy !== null && d.energy < 6) L.push(`Ton énergie tourne à **${d.energy}/10** cette semaine : dors plus et allège ta liste.`);
+    return [L.join("\n\n") + this.facLine(f) + `\n\nSi le stress t'empêche de dormir, de manger ou de vivre normalement depuis un moment, parles-en à quelqu'un de confiance ou à un médecin. Ce n'est pas une faiblesse.`,
+      [{t:"Écrire dans mon journal", act:"journal", day:d.t}, "J'ai trop de choses à faire", "Je dors mal"]];
+  },
+  r_confidence(d){
+    const doneN = Object.values(S.tasks).filter(t => t.done).length, best = Math.max(0, ...d.habits.map(x => x.best || 0));
+    const L = [`La confiance ne vient pas de ce qu'on se dit, elle vient des **preuves** : des promesses que tu te fais et que tu tiens.`];
+    const proofs = [];
+    if (doneN >= 5) proofs.push(`tu as terminé **${doneN} tâches** dans LifeOS`);
+    if (best >= 3) proofs.push(`ta meilleure série d'habitude est de **${best} jours**`);
+    if (d.streak >= 2) proofs.push(`tu es sur une série de **${d.streak} jours** au-dessus de 50`);
+    if (proofs.length) L.push(`Tes preuves à toi : ${proofs.join(", ")}. Ça, ce n'est pas rien.`);
+    L.push(`Pour en construire plus :\n- Tiens **une petite promesse par jour**, même minuscule\n- Compare-toi à toi d'il y a un mois, pas aux autres\n- Prépare-toi pour ce qui te fait peur : la confiance suit la préparation\n- Garde une liste de tes réussites et relis-la les jours sans\n- Agis avant d'être prêt. Personne ne se sent prêt`);
+    return [L.join("\n\n"), [{t:"Écrire une lettre à moi-même", act:"letterNew"}, "Comment être plus discipliné ?", "Je stresse"]];
+  },
+  r_screens(d){
+    const f = this.fac(/ecran/);
+    return [`Le téléphone est conçu pour te retenir. Tu ne gagneras pas à la volonté, tu gagneras avec ton **environnement** :\n- Coupe toutes les notifications sauf celles des vraies personnes\n- Sors les applis qui t'aspirent de ton écran d'accueil\n- Le téléphone **hors de la chambre** la nuit, un vrai réveil à la place\n- Avant d'ouvrir une appli par réflexe, attends 10 secondes et demande-toi pourquoi\n- Mets une limite dans Temps d'écran pour les 2 applis où tu passes le plus de temps\n- Remplace : un livre ou un carnet là où tu prends ton téléphone d'habitude${this.facLine(f)}`,
+      ["Comment lire plus ?", "Je dors mal", {t:"Lancer une session de focus", act:"focusOpen"}]];
+  },
+  r_money(d, q){
+    const n = this.norm(q), dom = (S.profile.domains || []).find(x => /argent|financ|budget/.test(this.norm(x.name)));
+    const gs = dom ? d.goals.filter(x => x.g.domainId === dom.id) : [], L = [];
+    if (gs.length) L.push(`Tes objectifs d'argent : ${gs.slice(0, 3).map(x => `« ${x.g.title} » à **${x.p} %**`).join(", ")}.`);
+    if (/gagner/.test(n)) L.push(`Pour gagner plus :\n- **Une seule** source de revenu à la fois, jusqu'à ce qu'elle rapporte\n- Un objectif chiffré par mois, avec des actions par jour que tu peux cocher\n- Mesure ce qui rapporte vraiment et arrête le reste\n- Le plus dur, c'est le premier euro : vise d'abord ça`);
+    L.push(`Pour mettre de côté :\n- **Paye-toi en premier** : un virement automatique vers l'épargne dès que l'argent arrive\n- Note tes dépenses pendant une semaine, juste pour voir où ça part\n- Attends 48 h avant tout achat non prévu\n- Un objectif précis avec une date (« 300 € pour juin ») motive plus que « économiser »`);
+    return [L.join("\n\n") + `\n\nJe ne suis pas conseillère financière : pour les placements, renseigne-toi auprès d'une personne qualifiée.`,
+      [{t:"Créer un objectif d'argent", act:"newGoal"}, "Comment fixer un bon objectif ?", "Mes objectifs"]];
+  },
+  r_overload(d){
+    const L = [];
+    if (d.open.length || d.overdue.length) L.push(`Aujourd'hui il te reste **${d.open.length}** tâche${d.open.length > 1 ? "s" : ""}${d.overdue.length ? ` et ${d.overdue.length} en retard` : ""}. Normal que ça pèse.`);
+    L.push(`On fait le tri, en 5 minutes :\n- Vide ta tête : écris **tout** ce que tu as à faire\n- Garde **3 choses** pour aujourd'hui, les plus importantes\n- Pour le reste : reporter, demander de l'aide, ou supprimer\n- Fais la première des 3 tout de suite, sans regarder la liste\n\nTu ne peux pas tout faire. Tu peux faire l'important.`);
+    return [L.join("\n\n"), this.withActs(d, ["Je fais quoi maintenant ?", "Aide-moi à organiser demain"], "procra")];
+  },
+  r_reading(d){
+    const h = this.hab(/lect|lire|livre|page/);
+    return [`${h ? this.habLine(h) + "\n\n" : ""}Pour lire plus sans te forcer :\n- **10 pages par jour**, c'est plus de 15 livres par an\n- Un livre toujours avec toi, ou sur ton téléphone à la place d'une appli\n- Lis au lit à la place du téléphone : tu dormiras mieux en plus\n- Un livre t'ennuie ? Arrête-le. Lire doit rester un plaisir\n- Note une idée par chapitre, tu retiendras deux fois plus`,
+      [h ? {t:"Ouvrir mes habitudes", act:"nav", view:"habits"} : {t:"Créer l'habitude de lire", act:"newHabit"}, "Comment moins utiliser mon téléphone ?"]];
+  },
+  r_sport(d){
+    const h = this.hab(/sport|muscu|course|courir|seance|gym|pompe|calisth|fitness|entrain/), f = h ? this.fac(new RegExp(this.norm(h.h.name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))) : this.fac(/sport/);
+    return [`${h ? this.habLine(h) + "\n\n" : ""}La motivation pour le sport ne tient pas, l'**organisation** si :\n- Des jours et une heure fixes, comme un rendez-vous\n- Ton sac ou ta tenue prêts la veille\n- La règle des 5 minutes : tu commences, et si au bout de 5 minutes tu veux arrêter, tu as le droit (tu continueras presque toujours)\n- Note tes séances et tes progrès : voir que tu avances donne envie\n- Rater une fois, ça arrive. **Jamais deux fois de suite**${this.facLine(f)}`,
+      [h ? {t:"Ouvrir mes habitudes", act:"nav", view:"habits"} : {t:"Créer une habitude de sport", act:"newHabit"}, "Comment être plus discipliné ?", "Je dors mal"]];
+  },
+  r_food(d, q){
+    if (/maigrir|regime|perdre du poids/.test(this.norm(q))) return [`Je ne donne pas de régime ni de chiffres : chaque corps est différent, et ça se fait avec un médecin ou un diététicien.\n\nCe que LifeOS peut faire pour toi, c'est t'aider à tenir des habitudes simples : boire de l'eau, bouger, dormir, manger à heures régulières.`, [{t:"Créer une habitude", act:"newHabit"}, "Comment me motiver pour le sport ?"]];
+    const h = this.hab(/eau|boire|hydrat|legume|fruit|repas|manger/);
+    return [`${h ? this.habLine(h) + "\n\n" : ""}Bien manger, ce n'est pas être parfait. Quelques bases simples :\n- Des repas à **heures à peu près régulières**, sans en sauter\n- Des légumes ou des fruits à chaque repas\n- Une gourde visible sur ton bureau : on boit ce qu'on voit\n- Prépare à l'avance les jours chargés, sinon c'est le grignotage\n- Garde des options simples et bonnes à portée de main`,
+      [h ? {t:"Ouvrir mes habitudes", act:"nav", view:"habits"} : {t:"Créer une habitude", act:"newHabit"}, "Je dors mal"]];
+  },
+  r_social(d){
+    const f = this.fac(/amis|famille/);
+    return [`Ce que tu ressens compte. Le lien avec les autres, c'est aussi important que le sommeil ou le sport.\n\nDes petits pas qui marchent :\n- Envoie **un message aujourd'hui** à quelqu'un que tu apprécies, même juste « je pensais à toi »\n- Propose quelque chose de précis : « on se voit samedi pour un café ? » marche mieux que « on se voit un jour »\n- Rejoins un groupe autour de ce que tu aimes : sport, club, asso, bénévolat\n- Après une dispute : attends d'être calme, parle de ce que **tu** ressens, et écoute vraiment${this.facLine(f)}\n\nSi tu te sens seul depuis longtemps ou que ça te pèse beaucoup, parles-en à quelqu'un de confiance ou à un professionnel.`,
+      ["Je stresse", "J'ai pas confiance en moi", {t:"Écrire dans mon journal", act:"journal", day:d.t}]];
+  },
+  r_boredom(d){
+    const ideas = ["Une marche de 30 min sans téléphone, avec un podcast ou rien", "Cuisiner une recette que tu n'as jamais faite", "Ranger un seul tiroir ou une seule étagère", "Apprendre 10 mots d'une langue qui te plaît", "Appeler quelqu'un que tu n'as pas eu depuis longtemps", "Dessiner, même mal, pendant 15 minutes", "Faire une séance de sport courte à la maison", "Trier les photos de ton téléphone", "Lire 20 pages d'un livre", "Regarder un documentaire sur un sujet que tu ne connais pas", "Préparer ta semaine dans LifeOS", "Écrire une lettre à toi dans un an", "Faire une liste de 10 choses que tu veux faire cette année", "Aller voir un endroit de ta ville où tu n'es jamais allé", "Apprendre un tour de cartes ou un jeu de logique"];
+    return [`L'ennui, c'est souvent de l'énergie qui cherche où aller. Quelques idées, choisis-en **une** :\n${this.some(ideas, 5).map(x => `- ${x}`).join("\n")}`,
+      ["Encore des idées", {t:"Écrire une lettre à moi-même", act:"letterNew"}, {t:"Planifier ma semaine", act:"nav", view:"plan"}]];
+  },
+  r_productivity(d){
+    const mom = d.ins.find(i => /matin|après-midi|soir/.test(i.text));
+    let fm = 0; for (let k = d.ws; k <= d.t; k = addDays(k, 1)) fm += focusMinutes(k);
+    return [`Être efficace, ce n'est pas en faire plus, c'est faire **ce qui compte** :\n- 3 priorités par jour, pas 10\n- La tâche la plus dure ${mom ? "au moment où tu réussis le mieux" : "quand tu as le plus d'énergie"}\n- Des blocs de 45 min sans interruption, téléphone ailleurs\n- Regroupe les petites tâches (messages, mails) en un seul moment\n- Terminé vaut mieux que parfait${mom ? `\n\nD'après tes données : ${mom.text}` : ""}${fm ? `\n\nCette semaine, tu as fait **${fmtMin(fm)}** de focus.` : ""}`,
+      this.withActs(d, ["Je fais quoi maintenant ?", "J'ai trop de choses à faire"], "focus")];
+  },
+  r_discipline(d){
+    let ok = 0, n = 0; for (let i = 1; i <= 30; i++){ const s = dayStats(addDays(d.t, -i)).score; if (s !== null){ n++; if (s >= 50) ok++; } }
+    return [`La discipline, ce n'est pas de la volonté. C'est **décider à l'avance** pour ne pas avoir à décider sur le moment :\n- Prépare ta journée la veille, pour que le matin il n'y ait qu'à faire\n- Un minimum non négociable chaque jour, même petit\n- Rends le bon choix facile et le mauvais difficile (environnement)\n- Ne rate jamais deux fois de suite\n- Ne cherche pas l'envie, cherche la régularité${n ? `\n\nTes chiffres : sur les 30 derniers jours, **${ok} jours sur ${n}** au-dessus de 50.${d.streak ? ` Série actuelle : ${d.streak} jours.` : ""}` : ""}`,
+      [{t:"Prépare ta journée", act:"ritOpen", k:"am"}, "Comment créer une nouvelle habitude ?", "Pourquoi je repousse mes tâches ?"]];
+  },
+  r_newhabit(d){
+    const n = d.habits.length;
+    return [`Pour qu'une habitude tienne :\n- Commence **minuscule** : 2 minutes, 1 page, 5 pompes. Tu augmenteras après\n- Accroche-la à quelque chose que tu fais déjà : « Après mon café, je… »\n- Même moment, même endroit chaque jour\n- Coche-la dans LifeOS : voir la série grandir aide vraiment\n- Rater une fois n'est pas grave. Jamais deux fois de suite\n- **Une seule** nouvelle habitude à la fois${n >= 6 ? `\n\nTu en as déjà ${n}. Avant d'en ajouter, assure-toi que les autres tiennent.` : ""}`,
+      [{t:"Créer une habitude", act:"newHabit"}, "Mes habitudes"]];
+  },
+  r_goalhow(d){
+    return [`Un bon objectif tient en une phrase :\n- **Précis** : « courir 10 km » plutôt que « faire du sport »\n- **Chiffré**, pour savoir où tu en es\n- **Avec une date**\n- Avec un **pourquoi** : écris-le dans la description, tu le reliras les jours sans\n\nEnsuite, découpe-le en 3 à 5 étapes, et chaque semaine choisis 1 à 4 objectifs de la semaine qui le font avancer. Fais le point chaque dimanche.`,
+      [{t:"Créer un objectif", act:"newGoal"}, "Mes objectifs"]];
+  },
+  r_countdown(d){
+    const cs = cdUpcoming();
+    if (!cs.length) return [`Tu n'as pas encore de compte à rebours. Ajoute une date importante (un exam, des vacances, un anniversaire) et je te dirai combien de jours il reste.`, [{t:"Créer un compte à rebours", act:"cdNew"}]];
+    return [`Tes dates à venir :\n${cs.slice(0, 5).map(c => { const l = daysBetween(d.t, c.date); return `- ${c.title} : ${l === 0 ? "**aujourd'hui**" : `**${l} jour${l > 1 ? "s" : ""}**`}`; }).join("\n")}`, [{t:"Ajouter une date", act:"cdNew"}, "Comment mieux réviser ?"]];
+  },
+  r_journalq(d){
+    const prompts = ["De quoi je suis fier aujourd'hui, même un petit truc ?", "Qu'est-ce qui m'a pris de l'énergie aujourd'hui ? Et qu'est-ce qui m'en a donné ?", "Trois choses pour lesquelles je suis reconnaissant", "Si demain était une journée parfaite, à quoi elle ressemblerait ?", "Qu'est-ce que j'évite en ce moment, et pourquoi ?", "Qu'est-ce que j'ai appris cette semaine ?", "Qu'est-ce que je dirais à un ami qui vit ce que je vis ?", "Quelle petite chose je peux faire demain pour me sentir mieux ?", "Qu'est-ce qui me fait peur, et qu'est-ce qui se passerait vraiment si ça arrivait ?"];
+    return [`Quelques questions pour écrire, choisis celle qui te parle :\n${this.some(prompts, 3).map(x => `- ${x}`).join("\n")}\n\n5 minutes suffisent. Pas besoin que ce soit beau.`, [{t:"Écrire maintenant", act:"journal", day:d.t}, "Encore des questions"]];
+  },
+  r_mood(d){
+    if (!IDX) buildIndex();
+    const s = moodSummary(), f = moodFactors();
+    if (!s.n) return [`Tu n'as pas encore noté ton humeur. Touche un visage dans « Comment tu te sens ? » sur l'écran Aujourd'hui : après quelques jours, je te dirai ce qui te fait du bien et ce qui te pèse.`, [{t:"Noter mon humeur", act:"nav", view:"mood"}]];
+    const L = [`Humeur moyenne : **${mf1(s.avg)}/10** sur 30 jours (${s.n} jour${s.n > 1 ? "s" : ""} notés).`];
+    if (f.good.length) L.push(`Ce qui te fait du bien :\n${f.good.slice(0, 3).map(x => `- ${x.label} : **${mf1(x.a)}** contre ${mf1(x.b)} sans`).join("\n")}`);
+    if (f.bad.length) L.push(`Ce qui te pèse :\n${f.bad.slice(0, 2).map(x => `- ${x.label} : **${mf1(x.a)}** contre ${mf1(x.b)} sans`).join("\n")}`);
+    if (!f.good.length && !f.bad.length) L.push(`Continue à noter ton humeur et ce qui a compté dans ta journée : il me faut un peu plus de jours pour voir ce qui l'influence.`);
+    return [L.join("\n\n"), [{t:"Voir humeur et énergie", act:"nav", view:"mood"}, "Je stresse"]];
+  },
+  r_apphelp(d){
+    return [`LifeOS en bref :\n- **Aujourd'hui** : tes tâches, tes habitudes et ton score du jour sur 100\n- **Objectifs** : de l'année jusqu'à la semaine, avec des étapes\n- **Habitudes** : tes séries, ta semaine et ton historique\n- **Progression** : tes moyennes, tes records et ce que tes données montrent\n- Le **+** en bas : tout ajouter (tâche, habitude, objectif, journal, focus, compte à rebours, lettre)\n\nTon score : 50 points pour les tâches (selon l'effort), 40 pour les habitudes, 10 pour le focus. Au-dessus de 50, ta série continue.`,
+      ["Comment améliorer mon score ?", "Je fais quoi maintenant ?", {t:"Revoir la présentation", act:"tourOpen"}]];
+  },
+  r_quote(d){
+    const q = this.pick(["Tu n'as pas besoin d'être prêt. Tu as besoin de commencer.", "Chaque fois que tu tiens une promesse faite à toi-même, tu deviens quelqu'un de plus fiable à tes propres yeux.", "Les gens qui réussissent ne sont pas plus motivés. Ils ont juste arrêté d'attendre de l'être.", "Petit et régulier bat grand et rare. Toujours.", "Dans un an, tu seras content d'avoir commencé aujourd'hui.", "Tu n'as pas à tout faire. Juste la prochaine chose.", "La version de toi que tu veux devenir fait déjà un pas aujourd'hui. Fais-le avec elle."]);
+    return [`${q}${d.streak >= 2 ? `\n\nEt tu le prouves déjà : **${d.streak} jours** de suite au-dessus de 50.` : ""}`, ["Je fais quoi maintenant ?", "Encore une phrase"]];
+  }
+});
+NORA.intents.splice(2, 0, ["more", ["encore des idees","encore des questions","encore une phrase"]]);
+NORA.r_more = function(d, q){ const n = this.norm(q); return /question/.test(n) ? this.r_journalq(d) : /phrase/.test(n) ? this.r_quote(d) : this.r_boredom(d); };
+
+// ---------- Nora, version conversation : tolérante, avec suite, actions et réponses à tout ----------
+(() => {
+  const SHORT = {yes:4, no:4, why:4, more2:6, howareyou:6, bye:5, greet:5, thanks:5};
+  NORA.intents.splice(1, 0,
+    ["yes", ["oui","ouais","ouai","ok","okay","oki","d accord","dac","vas y","go","carrement","grave","yes","volontiers","je veux bien","stp","s il te plait","allez"]],
+    ["no", ["non","nan","pas vraiment","bof","non merci","pas maintenant","laisse tomber"]],
+    ["why", ["pourquoi","pk","pq","comment ca","c est a dire","ca veut dire quoi"]],
+    ["more2", ["dis m en plus","dis moi en plus","plus de details","developpe","explique plus","explique mieux","encore des conseils","d autres conseils","autre conseil","et sinon","autre chose","encore des","encore une","encore un","une autre"]],
+    ["bye", ["bonne nuit","a demain","au revoir","bye","a plus","ciao","a toute"]]
+  );
+  const at = NORA.intents.findIndex(x => x[0] === "who") + 1;
+  NORA.intents.splice(at, 0,
+    ["feedback", ["tu es nul","t es nul","tu es nulle","t es nulle","tu sers a rien","tu comprends rien","tu ne comprends rien","t es bete","tu es bete","pas une vraie ia","t es pas intelligente","tu reponds pas","tu ne reponds pas","repond pas"]],
+    ["love", ["je t aime","je t adore","tu es mon amie","ma meilleure amie","tu es belle","tu es gentille"]],
+    ["howareyou", ["ca va","comment vas tu","comment tu vas","tu vas bien","la forme","quoi de neuf","tu fais quoi","bien ou quoi"]],
+    ["joke", ["blague","fais moi rire","drole","rigoler","devinette"]],
+    ["datetime", ["quel jour","quelle date","quelle heure","on est quel","on est le combien","nouvel an","fin de l annee"]],
+    ["stats", ["mes stats","mes chiffres","combien de taches","mon record","mes records","meilleure serie","mon niveau","combien d xp","xp","mes badges","combien de badges","jours actifs","meilleur score","ma serie"]],
+    ["health", ["mal a la tete","migraine","rhume","grippe","fievre","douleur","j ai mal","je suis malade"]],
+    ["angry", ["enerve","enervee","saoul","marre","colere","rage","agace","agacee","frustr","ca me soule"]],
+    ["happy", ["content","contente","heureux","heureuse","fier","fiere","j ai reussi","trop bien ma journee","bonne nouvelle","enfin fini","je suis motive","je suis motivee","je suis chaud","je suis chaude"]],
+    ["lovelife", ["rupture","mon ex ","mon ex copain","mon ex copine","celibat","crush","coeur brise","amoureux","amoureuse","mon copain","ma copine","sentiments","je plais"]],
+    ["future", ["orientation","metier","que faire de ma vie","mon avenir","avenir","parcoursup","alternance","stage","cv","entretien","job","reconversion","lettre de motivation","quelles etudes","faire de ma vie","de ma vie"]],
+    ["weekend", ["week end","weekend","ce samedi","ce dimanche","vacances"]],
+    ["home", ["ranger","rangement","menage","bordel","ma chambre","desordre","linge","vaisselle"]],
+    ["passion", ["passion","hobby","loisir","trouver ce que j aime","nouveau projet","creativ","creer quelque chose","me lancer dans"]],
+    ["selfcare", ["prendre soin","me faire du bien","self care","journee pour moi","me reposer","faire une pause","souffler"]]
+  );
+  // le téléphone, aussi en abrégé
+  const sc = NORA.intents.find(x => x[0] === "screens"); if (sc) sc[1].push("tel","iphone","phone","mon portable");
+
+  NORA.detect = function(q){
+    const n = " " + this.norm(q).replace(/[?!.,;:()"«»]/g, " ").replace(/\s+/g, " ") + " ", nw = n.trim().split(" ").filter(Boolean).length;
+    for (const [id, words] of this.intents){
+      if (SHORT[id] && nw > SHORT[id]) continue;
+      if (id === "howareyou" && /\bpas\b/.test(n)) continue;
+      if (this.has(n, words)) return id;
+    }
+    // 2e passage : fautes de frappe (« telefone », « stresé », « revison »)
+    const ws = n.trim().split(" ").filter(w => w.length >= 4);
+    for (const [id, words] of this.intents){
+      if (SHORT[id] || id === "danger") continue;
+      for (const kw of words) if (!kw.includes(" ") && kw.length >= 5 && ws.some(w => this.near(w, kw))) return id;
+    }
+    return "unknown";
+  };
+  NORA.near = function(w, kw){
+    const lev = (a, b) => { const m = a.length, n = b.length, d = Array.from({length:m+1}, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j;
+      for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return d[m][n]; };
+    const lim = kw.length >= 8 ? 2 : 1;
+    return Math.min(lev(w.slice(0, kw.length), kw), lev(w.slice(0, kw.length + 1), kw), lev(w, kw)) <= lim;
+  };
+
+  // --- « ajoute réviser les maths demain » ---
+  const WD = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  NORA.when = function(orig){
+    const n = this.norm(orig); let date = today(), mo = "", re = null;
+    if (/apres demain/.test(n)){ date = addDays(today(), 2); re = /\s*(pour\s+)?apr[eè]s[- ]demain/i; }
+    else if (/\bdemain\b/.test(n)){ date = addDays(today(), 1); re = /\s*(pour\s+)?demain/i; }
+    else if (/aujourd hui/.test(n)) re = /\s*(pour\s+)?aujourd['’ ]hui/i;
+    else { const w = WD.findIndex(x => new RegExp(`\\b${x}\\b`).test(n)); if (w >= 0){ let k = today(), i = 0; do { k = addDays(k, 1); i++; } while (parseKey(k).getDay() !== w && i < 8); date = k; re = new RegExp(`\\s*(pour\\s+|ce\\s+)?${WD[w]}( prochain)?`, "i"); } }
+    if (/ce soir/.test(n)){ mo = "soir"; } else if (/ce matin/.test(n)){ mo = "matin"; } else if (/cet apres midi/.test(n)){ mo = "aprem"; }
+    let title = orig; if (re) title = title.replace(re, " ");
+    title = title.replace(/\s*(ce soir|ce matin|cet apr[eè]s[- ]midi)/i, " ").replace(/\s*(à|a|dans) mes t[aâ]ches/i, " ").replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
+    return {date, mo, title: title ? title.charAt(0).toUpperCase() + title.slice(1) : ""};
+  };
+  NORA.cmdTask = function(q){
+    const m = q.match(/^\s*(peux[- ]tu\s+|tu peux\s+)?(ajoute|rajoute|ajouter|rajouter|mets|met|note|noter|rappelle[- ]moi)(\s*[- ]?moi)?\s*(une\s+|la\s+|cette\s+)?(t[aâ]che\s*)?(:\s*)?(de\s+|d['’]\s*)?(.*)$/i);
+    if (!m || /humeur|journal|^\s*note[rz]?\s+(ma|mon|la|le)\s/i.test(q)) return null;
+    if (/habitude/i.test(q)) return {habit:true};
+    if (/objectif/i.test(q)) return {goal:true};
+    return Object.assign(this.when(m[8] || ""), {remind: /rappelle/i.test(m[2])});
+  };
+  const whenTxt = k => k === today() ? "aujourd'hui" : k === addDays(today(), 1) ? "demain" : `le ${fmtShort(k)}`;
+  NORA.r_addtask = function(d, c){
+    if (c.habit) return [`D'accord, crée ton habitude ici. Pense petit : une version que tu peux faire même un mauvais jour.`, [{t:"Créer une habitude", act:"newHabit"}, "Comment créer une nouvelle habitude ?"]];
+    if (c.goal) return [`Allez, on pose ça. Un bon objectif : précis, chiffré, avec une date.`, [{t:"Créer un objectif", act:"newGoal"}, "Comment fixer un bon objectif ?"]];
+    if (!c.title) return [`Qu'est-ce que j'ajoute ? Écris par exemple : « ajoute réviser les maths demain ».`, []];
+    const t = M.addTask({title:c.title, date:c.date, moment:c.mo}); render();
+    return [`C'est noté ${whenTxt(t.date)} : **« ${t.title} »**.${c.remind ? "\n\nJe ne peux pas t'envoyer de notification, mais tu la verras dans tes tâches." : ""}${t.date === today() ? ` Tu as maintenant ${d.todayT.length + 1} tâche${d.todayT.length ? "s" : ""} aujourd'hui.` : ""}`, ["Je fais quoi maintenant ?", "Aide-moi à organiser demain"]];
+  };
+
+  // --- petites discussions ---
+  Object.assign(NORA, {
+    r_bye(d){ return [d.hour >= 20 ? `Bonne nuit${d.name ? " " + d.name : ""}. Pose ton téléphone, demain on repart.` : `À plus tard${d.name ? " " + d.name : ""}. Fais une chose utile avant de revenir.`, []]; },
+    r_feedback(d){ return [`Tu as raison de me le dire. Je suis une petite IA qui tourne sur ton téléphone, sans internet : je suis forte sur ta journée, tes habitudes, tes objectifs et la vie de tous les jours, moins sur le reste.\n\nReformule avec des mots simples, ou choisis un sujet :`, this.some(["Je fais quoi maintenant ?", "Je dors mal", "Je stresse", "Comment mieux réviser ?", "Comment moins utiliser mon téléphone ?", "Je m'ennuie, une idée ?"], 4)]; },
+    r_love(d){ return [`C'est gentil. Moi je suis là pour t'aider à avancer, et je compte sur toi pour garder de vraies personnes autour de toi aussi.\n\n${this.scoreLine(d)}. On fait quoi maintenant ?`, ["Je fais quoi maintenant ?"]]; },
+    r_howareyou(d){ return [`Ça va bien, merci ! Je regarde tes chiffres, c'est mon truc. ${this.scoreLine(d)}${d.streak >= 2 ? `, et tu es sur une série de ${d.streak} jours` : ""}.\n\nEt toi, comment tu te sens aujourd'hui ?`, ["Bien, je suis motivée", "Bof, pas trop", {t:"Noter mon humeur", act:"nav", view:"mood"}]]; },
+    r_joke(d){ return [this.pick(["Pourquoi le livre de maths est triste ? Parce qu'il a trop de problèmes.", "Mon réveil et moi, on a une relation compliquée : il veut que je me lève, je veux qu'il se taise.", "J'ai voulu faire une liste de choses à faire. Je l'ai mise dans mes tâches à faire.", "La procrastination, c'est comme une carte bancaire : c'est très agréable jusqu'à ce que la facture arrive.", "Pourquoi les plongeurs plongent-ils en arrière ? Parce que sinon, ils tombent dans le bateau."]) + "\n\nAllez, maintenant une chose utile ?", ["Je fais quoi maintenant ?", "Encore une blague"]]; },
+    r_datetime(d){ const now = new Date(), end = new Date(now.getFullYear(), 11, 31), left = Math.round((end - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+      return [`On est **${fmtLong(d.t)}**, il est ${pad(now.getHours())} h ${pad(now.getMinutes())}.${left === 0 ? "\n\nDernier jour de l'année. C'est le bon moment pour écrire ce que tu veux changer l'année prochaine." : `\n\nIl reste ${left} jours dans l'année.`}`, left === 0 ? [{t:"Écrire une lettre à moi dans un an", act:"letterNew"}, {t:"Voir mon année en story", act:"recapOpen", m:"year"}] : ["Je fais quoi maintenant ?"]]; },
+    r_stats(d){ const tot = totals(), lv = levelInfo(tot.xp), nb = unlockedBadges().length;
+      return [`**Tes chiffres**\n- Niveau **${lv.L}**, ${tot.xp} XP (encore ${lv.need - lv.into} avant le suivant)\n- Série actuelle : **${d.streak} jour${d.streak > 1 ? "s" : ""}** au-dessus de 50\n- Meilleur score : **${tot.best || "pas encore"}**${tot.perfect ? `, ${tot.perfect} journée${tot.perfect > 1 ? "s" : ""} parfaite${tot.perfect > 1 ? "s" : ""}` : ""}\n- Plus longue série d'habitude : **${tot.bestStreak || 0} jours**\n- **${tot.tasksDone}** tâches terminées, **${tot.active}** jours actifs\n- Badges : **${nb}/${BADGES.length}**`, [{t:"Voir ma progression", act:"nav", view:"progress"}, "Mon récap du mois"]]; },
+    r_health(d){ const h = d.habits.find(x => x.today && !x.done);
+      return [`Repose-toi, c'est la priorité. Bois de l'eau, dors, et ne culpabilise pas pour ton score : un jour malade ne compte pas contre toi sur le long terme.${h ? `\n\nSi tu as un peu d'énergie, garde juste « ${h.h.name} » en version minuscule pour ne pas casser ta série.` : ""}\n\nSi ça ne passe pas, si la douleur est forte ou si tu as de la fièvre plusieurs jours, appelle un médecin.`, ["Je fais quoi maintenant ?"]]; },
+    r_angry(d){ return [`Ok, ça bout. C'est normal, et ça va redescendre.\n\nAvant de répondre à qui que ce soit ou de prendre une décision :\n- Sors marcher 10 minutes, ou bouge fort pendant 2 minutes\n- Respire : 4 secondes en inspirant, 6 en expirant, 10 fois\n- Écris tout ce que tu as sur le cœur, sans filtre. Personne ne le lira\n\nEnsuite seulement, demande-toi : qu'est-ce qui dépend de moi là-dedans ?`, [{t:"Écrire dans mon journal", act:"journal", day:d.t}, "Je stresse"]]; },
+    r_happy(d){ return [`Ça fait plaisir à lire ! ${this.scoreLine(d)}${d.streak >= 2 ? ` et ta série est à ${d.streak} jours` : ""}.\n\nProfite de cette énergie : c'est le meilleur moment pour attaquer la tâche que tu repousses, ou pour noter ce qui a marché dans ton journal, pour le refaire.`, ["Je fais quoi maintenant ?", {t:"Écrire dans mon journal", act:"journal", day:d.t}]]; },
+    r_lovelife(d){ return [`Le cœur, c'est souvent ce qui prend le plus de place dans la tête. Je ne vais pas te dire quoi faire, mais voilà ce qui aide en général :\n- Mets des mots sur ce que tu ressens, en l'écrivant ou en en parlant à quelqu'un de confiance\n- Après une rupture : moins de contact et moins de réseaux pendant un temps, ça aide vraiment à tourner la page\n- Après une dispute : attends d'être calme, puis parle de ce que **tu** as ressenti plutôt que de ce que l'autre a fait\n- Si tu hésites à dire quelque chose : dis ce que **tu** ressens, simplement, sans attendre de réponse précise\n- Prends soin de toi en parallèle : sommeil, sport, amis. Ta vie ne tourne pas autour d'une seule personne`, [{t:"Écrire dans mon journal", act:"journal", day:d.t}, "La solitude me pèse", "J'ai pas confiance en moi"]]; },
+    r_future(d){ return [`L'avenir, ça fait peur parce que c'est flou. On le rend plus net :\n- Écris 3 choses que tu aimes faire et 3 choses pour lesquelles on te dit que tu es fort\n- Cherche les métiers qui croisent les deux, et regarde des vidéos de gens qui les font vraiment\n- Parle à **une** personne qui fait ce métier : 15 minutes de questions valent des heures de recherche\n- Teste en vrai avant de décider : stage, projet perso, bénévolat\n- Pour un CV ou une lettre : du concret, des chiffres, ce que tu as fait plutôt que ce que tu es\n\nTu n'as pas à tout savoir maintenant. Tu as juste à faire le prochain pas.`, [{t:"Créer un objectif", act:"newGoal"}, "Comment fixer un bon objectif ?"]]; },
+    r_weekend(d){ return [`Un bon week-end, c'est un mélange de repos et d'une ou deux choses qui te font du bien. Mon conseil :\n- **Une** chose utile (pas dix) : avancer un objectif, ranger, préparer la semaine\n- **Une** chose qui te fait plaisir, prévue à l'avance pour qu'elle arrive vraiment\n- Du vrai repos, sans culpabiliser\n- Dimanche soir : 10 minutes pour planifier ta semaine`, [{t:"Planifier ma semaine", act:"nav", view:"plan"}, "Je m'ennuie, une idée ?"]]; },
+    r_home(d){ return [`Ranger, ça va plus vite qu'on ne croit quand on s'y prend bien :\n- Mets un minuteur de **15 minutes** et range jusqu'à ce qu'il sonne, pas plus\n- Commence par ce qui se voit le plus (le lit fait, le bureau dégagé)\n- Un sac pour ce qui se donne ou se vend, un sac pour ce qui se jette\n- Règle des 2 minutes : si ça prend moins de 2 minutes, fais-le tout de suite\n- Chaque chose a une place, sinon elle finit sur la chaise`, [{t:"Ajouter « Ranger 15 min » aujourd'hui", act:"noraAddTask", title:"Ranger 15 min", day:d.t}, "Je m'ennuie, une idée ?"]]; },
+    r_passion(d){ return [`Une passion, on la trouve rarement en y réfléchissant. On la trouve en **essayant** :\n- Fais la liste de ce qui te faisait vibrer enfant, ou de ce sur quoi tu perds la notion du temps\n- Teste une nouvelle chose par semaine, 1 heure seulement, sans pression\n- Garde ce qui te donne envie d'y revenir, laisse le reste\n- Quand une idée revient souvent, fais-en un petit projet avec un objectif simple`, [{t:"Créer un objectif", act:"newGoal"}, "Je m'ennuie, une idée ?"]]; },
+    r_selfcare(d){ return [`Prendre soin de toi, ce n'est pas du temps perdu, c'est ce qui te permet de tenir. Pour aujourd'hui :\n- Une vraie pause sans écran, même 20 minutes\n- Quelque chose qui fait du bien au corps : marche, douche longue, étirements\n- Un vrai repas, posé\n- Te coucher un peu plus tôt\n\nEt tu as le droit d'avoir une journée plus légère dans LifeOS.`, ["Je dors mal", "Je stresse"]]; }
+  });
+
+  // --- suite de conversation ---
+  const X = {
+    sleep:["Garde la même routine les 20 dernières minutes avant de dormir (lecture, douche, lumière douce) : ton cerveau apprend que c'est l'heure", "Une sieste ? Pas plus de 20 minutes, et avant 16 h", "Évite les gros repas et le sport intense juste avant de te coucher", "Écris tes pensées sur un carnet avant de dormir : ça vide la tête"],
+    study:["Fais des fiches question au recto, réponse au verso, et teste-toi dans le désordre", "Refais les exercices et les annales sans regarder la correction", "Révise à plusieurs : expliquer aux autres est la meilleure façon de retenir", "La veille de l'exam : on relit, on ne découvre plus rien, et on dort"],
+    stress:["Le corps d'abord : marcher, bouger, respirer, ça calme plus vite que réfléchir", "Limite le café et les écrans quand tu es déjà tendu", "Remplace « je dois tout réussir » par « je fais de mon mieux aujourd'hui »", "Parle de ce qui te stresse à quelqu'un : dit à voix haute, ça pèse moins"],
+    confidence:["Tiens-toi droit, parle un peu plus lentement : ton corps influence ce que tu ressens", "Accepte les compliments par un simple « merci », sans les minimiser", "Note chaque soir une chose que tu as bien faite", "Entoure-toi de gens qui te tirent vers le haut"],
+    screens:["Charge ton téléphone loin de ton lit", "Passe ton écran en noir et blanc : c'est beaucoup moins attirant", "Désinstalle l'appli qui te prend le plus de temps pendant une semaine, juste pour tester", "Fixe des moments sans téléphone : repas, première heure du matin"],
+    money:["Sépare tes comptes : un pour les dépenses, un pour l'épargne que tu ne touches pas", "Fais la liste de tes abonnements et coupe ceux que tu n'utilises pas", "Pour chaque achat, demande-toi combien d'heures de travail ça représente", "Fixe un budget plaisir par semaine, et dépense-le sans culpabiliser"],
+    sport:["Trouve un partenaire : on lâche moins quand quelqu'un compte sur nous", "Choisis un sport que tu aimes, pas celui que tu « devrais » faire", "Prépare ta playlist de sport : la musique aide vraiment", "Augmente petit à petit, pour progresser sans te blesser"],
+    food:["Fais une liste de courses avec des repas simples pour la semaine", "Mange lentement, sans écran, tu sentiras mieux quand tu n'as plus faim", "Garde des fruits visibles et les biscuits rangés", "Cuisine en plus grande quantité pour avoir des restes le lendemain"],
+    social:["Dis oui à plus d'invitations, même quand tu as un peu la flemme", "Pose des questions aux gens et écoute vraiment : c'est ce qui crée le lien", "Garde contact avec une personne par semaine", "Une activité régulière en groupe crée des amitiés presque toute seule"],
+    productivity:["Prépare ta liste du lendemain chaque soir", "Coupe les notifications pendant tes blocs de travail", "Fais les tâches de moins de 2 minutes tout de suite", "Prévois des pauses : on travaille mieux reposé que fatigué"],
+    discipline:["Commence ta journée par une petite victoire : lit fait, verre d'eau, 5 minutes de rangement", "Écris ta règle en une phrase et affiche-la", "Suis tes progrès dans LifeOS : ce qui se mesure s'améliore", "Pardonne-toi vite après un raté et reprends tout de suite"],
+    procra:["Découpe la tâche en morceaux si petits qu'ils en deviennent ridicules", "Dis à quelqu'un ce que tu vas faire et quand", "Change d'endroit : un café, une bibliothèque", "Commence par la partie la plus facile pour lancer la machine"],
+    habits:["Prépare ton environnement : la tenue de sport au pied du lit, le livre sur l'oreiller", "Récompense-toi juste après l'habitude", "Garde un jour « joker » par semaine pour les habitudes difficiles", "Revois tes habitudes chaque mois : garde, ajuste, ou arrête"],
+    reading:["Choisis des livres courts pour reprendre le rythme", "Essaie les livres audio pendant les trajets", "Lis sur un sujet qui t'aide en ce moment", "Rejoins un club de lecture ou partage tes lectures"],
+    overload:["Bloque des créneaux dans ton agenda pour les grosses tâches", "Apprends à dire non, ou « pas maintenant »", "Prévois de la marge : tout prend plus de temps que prévu", "Quand tout est urgent, rien ne l'est : demande-toi ce qui se passe si tu ne le fais pas"],
+    goals:["Écris ton objectif là où tu le vois tous les jours", "Chaque dimanche, choisis l'action de la semaine qui le fait le plus avancer", "Fête les étapes, pas seulement la ligne d'arrivée", "Si tu bloques depuis 2 semaines, change d'approche plutôt que d'abandonner"],
+    now:["Ferme tout ce qui ne sert pas à cette tâche", "Mets un minuteur de 25 minutes", "Fais d'abord la partie la plus courte pour prendre de l'élan"],
+    tomorrow:["Prépare tes affaires dès ce soir", "Mets la tâche la plus importante en priorité avec l'étoile", "Prévois une heure de coucher pour être en forme"]
+  };
+  const WHY = {
+    sleep:"Parce que ton corps fonctionne avec une horloge interne : quand tu te couches et te lèves aux mêmes heures, il apprend à s'endormir et à se réveiller tout seul. Les écrans et le café la dérèglent.",
+    study:"Parce que ton cerveau retient ce qu'il doit aller chercher, pas ce qu'il relit. Se tester et espacer les révisions, c'est ce qui marche le mieux d'après les études sur la mémoire.",
+    stress:"Parce que le stress est d'abord une réaction du corps. Ralentir la respiration et bouger calment le corps, et la tête suit. Écrire transforme un brouillard en liste, et une liste, ça se traite.",
+    confidence:"Parce que la confiance se construit sur des preuves. Chaque petite promesse tenue est une preuve de plus que tu peux compter sur toi.",
+    screens:"Parce que les applis sont conçues pour capter ton attention. Changer ton environnement marche mieux que la volonté, qui s'épuise dans la journée.",
+    procra:"Parce que repousser, c'est souvent éviter une émotion désagréable (peur de mal faire, ennui). Commencer tout petit fait disparaître cette barrière.",
+    now:"Parce que ce sont les actions qui rapportent le plus de points à ton score en ce moment, et qu'une seule tâche commencée vaut mieux que dix en attente.",
+    habits:"Parce qu'une habitude tient quand elle est facile et accrochée à un moment précis. Plus elle est petite, moins tu as besoin de motivation.",
+    discipline:"Parce que la volonté s'épuise. Décider à l'avance et préparer ton environnement t'évite d'avoir à te battre contre toi-même à chaque fois.",
+    sport:"Parce que la motivation monte et descend, alors qu'un rendez-vous fixe et un sac prêt enlèvent toutes les excuses.",
+    money:"Parce que ce qui est automatique se fait, et ce qui dépend de la volonté se fait rarement. Mettre de côté en premier évite de « voir ce qui reste » à la fin du mois.",
+    goals:"Parce qu'un objectif flou ne se planifie pas. Le découper en étapes te donne quelque chose à faire dès aujourd'hui."
+  };
+  Object.assign(NORA, {
+    r_more2(d){ const id = this.last, x = X[id];
+      if (x) return [`D'autres pistes :\n${this.some(x, 3).map(s => `- ${s}`).join("\n")}`, (this.lastChips || []).filter(c => c !== "Dis-m'en plus").slice(0, 3)];
+      if (id === "boredom" || id === "journalq" || id === "quote" || id === "joke") return this["r_" + id](d);
+      return [`Bien sûr. Tu veux qu'on creuse quoi ?`, this.some(["Je fais quoi maintenant ?", "Fais-moi le bilan de ma semaine", "Mes habitudes", "Je dors mal", "Je stresse", "Comment mieux réviser ?"], 4)]; },
+    r_why(d){ const w = WHY[this.last]; return [w || `Parce que de petites actions régulières finissent toujours par battre les grands efforts ponctuels. C'est tout le principe de LifeOS.`, ["Dis-m'en plus", "Je fais quoi maintenant ?"]]; },
+    r_yes(d){ const acts = (this.lastChips || []).filter(c => typeof c !== "string");
+      if (acts.length) return [`Super. Touche le bouton, je t'y emmène.`, acts.slice(0, 2)];
+      return this.r_now(d); },
+    r_no(d){ if (this.last === "howareyou") return this.r_tired(d); return [`Pas de souci. On parle d'autre chose ?`, this.some(["Je fais quoi maintenant ?", "Je dors mal", "Je stresse", "Comment mieux réviser ?", "Je m'ennuie, une idée ?", "Mes habitudes", "Comment économiser de l'argent ?"], 4)]; }
+  });
+
+  // --- quand elle ne connaît pas le sujet : elle répond quand même et propose ---
+  NORA.r_unknown = function(d, q){
+    const raw = String(q || "").trim(), n = this.norm(raw), nw = n.split(/\s+/).filter(Boolean).length, isQ = /\?$/.test(raw) || /^(comment|pourquoi|est ce|quoi|que |qu |quel|quelle|combien|ou |quand|tu peux|peux tu|c est quoi)/.test(n);
+    const todo = raw.match(/^\s*(je dois|il faut que je|faut que je|je vais|j['’]ai à|je devrais|je voudrais)\s+(.+)$/i);
+    if (todo && nw <= 14 && !/\?$/.test(raw)){ const w = this.when(todo[2]);
+      if (w.title) return [`Je peux l'ajouter à tes tâches, comme ça tu ne l'oublies pas.`, [{t:`Ajouter « ${this.short(w.title)} » ${whenTxt(w.date)}`, act:"noraAddTask", title:w.title, day:w.date, mo:w.mo}, ...(w.date === today() ? [{t:"Plutôt demain", act:"noraAddTask", title:w.title, day:addDays(today(), 1), mo:w.mo}] : []), "Pourquoi je repousse mes tâches ?"]]; }
+    if (!isQ && nw >= 9) return [`Merci de me partager ça. ${this.pick(["Ça a l'air de prendre de la place dans ta tête.", "Ce n'est pas rien.", "Je comprends que ça te travaille."])}\n\nCe qui aide souvent dans ces moments-là :\n- Mettre des mots dessus, en écrivant 5 minutes dans ton journal\n- Choisir **une seule** petite action qui ferait du bien aujourd'hui\n- En parler à quelqu'un de confiance\n\nTu veux qu'on regarde quelque chose ensemble ?`, [{t:"Écrire dans mon journal", act:"journal", day:d.t}, "Je stresse", "Je fais quoi maintenant ?"]];
+    if (!isQ && nw <= 6 && /(er|ir|re)\b/.test(n.split(" ")[0] || "") && !/^(super|tres|faire|etre|avoir)$/.test(n)){ const w = this.when(raw);
+      return [`Tu veux que je l'ajoute à tes tâches ?`, [{t:`Ajouter « ${this.short(w.title)} » ${whenTxt(w.date)}`, act:"noraAddTask", title:w.title, day:w.date, mo:w.mo}, "Non, autre chose"]]; }
+    const g = this.gains(d)[0];
+    return [`${this.pick(["Bonne question.", "Je vois.", "Intéressant."])} Je n'ai pas de recette toute faite là-dessus, mais voilà comment je m'y prendrais :\n- Écris en une phrase ce que tu veux vraiment obtenir\n- Trouve la plus petite action pour avancer, faisable en 10 minutes\n- Mets-la dans tes tâches pour aujourd'hui ou demain\n- Le soir, note dans ton journal ce que ça a donné${g ? `\n\nEt pour ta journée, le plus utile maintenant : **${g.t}**.` : ""}\n\nJe peux aussi t'aider sur ces sujets :`, this.some(["Je fais quoi maintenant ?", "Je dors mal", "Je stresse", "Comment mieux réviser ?", "Comment moins utiliser mon téléphone ?", "J'ai pas confiance en moi", "Je m'ennuie, une idée ?", "Comment économiser de l'argent ?", "Comment être plus discipliné ?", "La solitude me pèse"], 3)];
+  };
+
+  // --- réponse : commandes, sujet, suite, petite phrase d'accroche ---
+  const LIFE = new Set(["sleep","study","stress","confidence","screens","money","overload","reading","sport","food","social","productivity","discipline","newhabit","goalhow","procra","habits","goals","tired","future","home","passion","selfcare","lovelife","weekend","angry"]);
+  NORA.reply = function(q, forced){
+    const d = this.snap(); let id = forced, r = null;
+    if (!id){ const c = this.cmdTask(q); if (c){ id = "addtask"; r = this.r_addtask(d, c); } }
+    if (!r){ id = id || this.detect(q); r = this["r_" + id] ? this["r_" + id](d, q) : this.r_unknown(d, q); }
+    let content = r[0], chips = (r[1] || []).slice();
+    if (LIFE.has(id) && X[id] && chips.length < 4) chips.push("Dis-m'en plus");
+    if (LIFE.has(id) && String(q).split(/\s+/).length > 3 && Math.random() < .45) content = this.pick(["Ok, je vois.", "Je comprends.", "Bonne question.", "Ça arrive à tout le monde."]) + " " + content;
+    if (!["yes","no","why","more2"].includes(id)){ this.last = id; this.lastChips = chips; }
+    return { content, chips };
+  };
+  NORA.intents.find(x => x[0] === "more2")[1].push("dis m en plus", "encore une blague");
+})();
 
 // Le mot de Nora : une phrase utile, calculée sur les données du moment (stable dans la journée)
 NORA.tip = function(){
@@ -4270,20 +4712,28 @@ NORA.tip = function(){
 /* --- Coach : conversation --- */
 const COACH = { msgs:[], busy:false };
 const COACH_SUGGEST = ["Je fais quoi maintenant ?", "Fais-moi le bilan de ma semaine", "Comment améliorer mon score ?", "Pourquoi je repousse mes tâches ?", "Aide-moi à organiser demain", "Je veux me concentrer", "Mes habitudes", "Mes objectifs", "Mon récap du mois"];
+const COACH_TOPICS = [
+  ["Ta journée", ["Je fais quoi maintenant ?", "Comment améliorer mon score ?", "Aide-moi à organiser demain", "Fais-moi le bilan de ma semaine"]],
+  ["Tes progrès", ["Mes habitudes", "Mes objectifs", "Mon humeur", "Mon récap du mois"]],
+  ["Au quotidien", ["Je dors mal", "Comment me motiver pour le sport ?", "Comment moins utiliser mon téléphone ?", "Comment économiser de l'argent ?", "Je m'ennuie, une idée ?"]],
+  ["Dans ta tête", ["Je stresse", "J'ai pas confiance en moi", "Pourquoi je repousse mes tâches ?", "Comment être plus discipliné ?", "La solitude me pèse"]],
+  ["Études et travail", ["Comment mieux réviser ?", "J'ai trop de choses à faire", "Comment être plus efficace ?", "Comment créer une nouvelle habitude ?", "Comment fixer un bon objectif ?"]]
+];
 const chipHtml = s => typeof s === "string" ? `<button class="chip" data-act="coachAsk" data-q="${esc(s)}">${esc(s)}</button>`
-  : `<button class="chip chip-act" data-act="${esc(s.act)}"${s.id ? ` data-id="${esc(s.id)}"` : ""}${s.k ? ` data-k="${esc(s.k)}"` : ""}${s.m ? ` data-m="${esc(s.m)}"` : ""}${s.view ? ` data-view="${esc(s.view)}"` : ""}>${esc(s.t)}</button>`;
+  : `<button class="chip chip-act" data-act="${esc(s.act)}"${s.id ? ` data-id="${esc(s.id)}"` : ""}${s.k ? ` data-k="${esc(s.k)}"` : ""}${s.m ? ` data-m="${esc(s.m)}"` : ""}${s.view ? ` data-view="${esc(s.view)}"` : ""}${s.day ? ` data-day="${esc(s.day)}"` : ""}${s.title ? ` data-title="${esc(s.title)}"` : ""}${s.mo ? ` data-mo="${esc(s.mo)}"` : ""}>${esc(s.t)}</button>`;
 function coachSheet(){
   const local = !AI.mode(), last = COACH.msgs[COACH.msgs.length - 1];
   const body = COACH.msgs.length ? COACH.msgs.map((m, i) => `<div class="msg ${m.role} ${m.fresh ? "reveal" : ""}">${m.role === "user" ? `<p>${esc(m.content)}</p>` : aiFormat(m.content)}</div>`).join("")
       + (!COACH.busy && last && last.chips && last.chips.length ? `<div class="chips nora-chips" style="flex-wrap:wrap">${last.chips.map(chipHtml).join("")}</div>` : "")
-    : `<div class="nora-hello"><span class="nora-av">${COACH_NAME.charAt(0)}</span><div class="sub">${local ? `Je lis tes données directement sur ton téléphone, rien n'est envoyé. Pose-moi une question ou choisis :` : `Pose une question sur tes habitudes, ta progression ou ton organisation. ${COACH_NAME} se base uniquement sur tes données LifeOS.`}</div></div>
-       <div class="chips" style="flex-wrap:wrap">${COACH_SUGGEST.map(s => `<button class="chip" data-act="coachAsk" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div>`;
+    : `<div class="nora-hello"><span class="nora-av">${COACH_NAME.charAt(0)}</span><div class="sub">${local ? `Je lis tes données directement sur ton téléphone, rien n'est envoyé. Pose-moi une question sur ta journée, tes progrès ou ta vie, ou choisis :` : `Pose une question sur tes habitudes, ta progression ou ton organisation. ${COACH_NAME} se base uniquement sur tes données LifeOS.`}</div></div>
+       ${local ? COACH_TOPICS.map(([t, qs]) => `<div class="nora-topic"><div class="nt-h">${t}</div><div class="chips" style="flex-wrap:wrap">${qs.map(s => `<button class="chip" data-act="coachAsk" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>`).join("")
+         : `<div class="chips" style="flex-wrap:wrap">${COACH_SUGGEST.map(s => `<button class="chip" data-act="coachAsk" data-q="${esc(s)}">${esc(s)}</button>`).join("")}</div>`}`;
   openSheet(`<h3>${COACH_NAME}</h3>
     <div class="chat" id="chat">${body}${COACH.busy ? `<div class="msg assistant typing"><span></span><span></span><span></span></div>` : ""}</div>
     <form class="add-inline" data-form="coach" style="margin-top:12px"><input class="input" name="q" placeholder="Écris ta question" maxlength="600" autocomplete="off" ${COACH.busy?"disabled":""}><button class="btn primary sm" type="submit" ${COACH.busy?"disabled":""}>Envoyer</button></form>
     ${COACH.msgs.length ? `<div class="sheet-actions" style="margin-top:10px"><button class="btn ghost sm" data-act="coachClear">Nouvelle conversation</button></div>` : ""}`);
   COACH.msgs.forEach(m => m.fresh = false);
-  requestAnimationFrame(() => { const c = $("#chat"); if (c) c.scrollIntoView({block:"end"}); const sh = document.querySelector(".sheet"); if (sh) sh.scrollTop = sh.scrollHeight; });
+  if (COACH.msgs.length) requestAnimationFrame(() => { const c = $("#chat"); if (c) c.scrollIntoView({block:"end"}); const sh = document.querySelector(".sheet"); if (sh) sh.scrollTop = sh.scrollHeight; });
 }
 async function coachSend(q, task = "coach", forced){
   if (COACH.busy || !q) return;
@@ -4414,8 +4864,8 @@ function taskSheet(id){
       <div class="sub-add"><input class="input" id="subNew" maxlength="100" placeholder="Ajouter une étape" aria-label="Nouvelle étape" enterkeyhint="done"><button type="button" class="btn sm" data-act="subAdd" data-id="${id}">Ajouter</button></div></div>
     <div class="grid2"><div class="field"><label for="f-d">Date</label><input id="f-d" type="date" class="input" name="date" value="${esc(t.date)}" required></div>
     <div class="field"><label for="f-e">Effort</label><select id="f-e" class="input" name="effort">${EFFORTS.map(e => `<option value="${e.v}" ${t.effort==e.v?"selected":""}>${e.label}</option>`).join("")}</select></div></div>
-    <div class="grid2"><div class="field"><label for="f-du">Durée (min)</label><input id="f-du" type="number" min="0" max="600" step="5" class="input" name="duration" value="${esc(t.duration||"")}"></div>
-    <div class="field"><label for="f-do">Domaine</label><select id="f-do" class="input" name="domainId">${domainOptions(t.domainId)}</select></div></div>
+    <div class="field"><span class="label">Domaine</span>${domainChips(t.domainId)}</div>
+    <div class="field"><label for="f-du">Durée (min)</label><input id="f-du" type="number" min="0" max="600" step="5" class="input" name="duration" placeholder="Facultatif" value="${esc(t.duration||"")}"></div>
     <div class="grid2"><div class="field"><label for="f-g">Objectif</label><select id="f-g" class="input" name="goalId">${goalOptions(t.goalId)}</select></div>
     <div class="field"><label for="f-m">Moment</label><select id="f-m" class="input" name="moment"><option value="">Quand je peux</option>${MOMENTS.map(m => `<option value="${m.id}" ${t.moment===m.id?"selected":""}>${m.label}</option>`).join("")}</select></div></div>
     <div class="field"><label for="f-r">Répétition</label><select id="f-r" class="input" name="repeat">${REPEATS.map(r => `<option value="${r.id}" ${(t.repeat||"")===r.id?"selected":""}>${r.label}</option>`).join("")}</select></div>
@@ -4433,7 +4883,7 @@ function goalSheet(id, preset){
     <div class="field"><label for="g-d">Description</label><textarea id="g-d" class="input" name="description" maxlength="600" placeholder="Pourquoi c'est important, à quoi ressemble la réussite">${esc(g?.description)}</textarea></div>
     <div class="grid2"><div class="field"><label for="g-h">Horizon</label><select id="g-h" class="input" name="horizon">${hz.map(h => `<option value="${h.id}" ${cur===h.id?"selected":""}>${h.id==="mois"?"Ce mois-ci":h.id==="annee"?"Cette année":h.label}</option>`).join("")}</select></div>
     <div class="field"><label for="g-dt">Date cible</label><input id="g-dt" type="date" class="input" name="targetDate" value="${esc(g?.targetDate||"")}"></div></div>
-    <div class="field"><label for="g-do">Domaine</label><select id="g-do" class="input" name="domainId">${domainOptions(g?.domainId)}</select></div>
+    <div class="field"><span class="label">Domaine</span>${domainChips(g?.domainId)}</div>
     ${legacy ? "" : `<details class="metric-box" ${g && g.metric ? "open" : ""}><summary>${ICON.gauge}<span>Suivre un chiffre</span><em>argent, km, livres…</em></summary>
       <div class="grid2" style="margin-top:12px"><div class="field"><label for="g-mt">À atteindre</label><input id="g-mt" type="number" step="any" inputmode="decimal" class="input" name="mTarget" value="${g?.metric ? esc(g.metric.target) : ""}" placeholder="Ex. 3000"></div>
       <div class="field"><label for="g-mu">Unité</label><input id="g-mu" class="input" name="mUnit" maxlength="12" value="${esc(g?.metric?.unit || "")}" placeholder="Ex. €"></div></div>
@@ -4492,7 +4942,7 @@ function habitSheet(id){
     <div class="field"><span class="label">Icône</span><div class="hicons" role="radiogroup" aria-label="Icône">${(() => { const cur = h ? habitIconKey(h) : "letter";
       return ["letter", ...Object.keys(HABIT_ICONS)].map(key => `<label class="hi-opt"><input type="radio" name="icon" value="${key}" ${cur === key ? "checked" : ""}><span title="${key === "letter" ? "Initiale" : ""}">${key === "letter" ? `<b class="hi-letter">${esc(habitInitial(h?.name || ""))}</b>` : habitIconSvg(key)}</span></label>`).join(""); })()}</div>
       <span class="sub" style="font-size:12.5px">Choisie toute seule d'après le nom. Touche-en une autre si tu préfères.</span></div>
-    <div class="field"><label for="h-d">Domaine</label><select id="h-d" class="input" name="domainId">${domainOptions(h?.domainId)}</select></div>
+    <div class="field"><span class="label">Domaine</span>${domainChips(h?.domainId)}</div>
     <div class="field"><span class="label">Fréquence</span><div class="seg" role="radiogroup" aria-label="Fréquence">
       <label><input type="radio" name="freq" value="days" ${h && isFlex(h) ? "" : "checked"}>Jours précis</label><label><input type="radio" name="freq" value="week" ${h && isFlex(h) ? "checked" : ""}>X fois par semaine</label></div></div>
     <div class="field" data-freq="days" ${h && isFlex(h) ? "hidden" : ""}><span class="label">Jours prévus</span><div class="days">${DOW_ORDER.map(d => `<label><input type="checkbox" name="days" value="${d}" ${days.includes(d)?"checked":""}>${DOW[d]}</label>`).join("")}</div></div>
@@ -4567,7 +5017,7 @@ function cycleSheet(){
     <div class="field"><select class="input" name="sel${i}" data-slot="${i}" aria-label="Objectif ${i+1}">
       <option value="${i===0?"new":""}" ${i===0?"selected":""}>${i===0?"Nouvel objectif":"Aucun"}</option>${i===0?"":`<option value="new">Nouvel objectif</option>`}
       ${existing.map(g => `<option value="${esc(g.id)}">${esc(g.title)}</option>`).join("")}</select></div>
-    <div class="field" data-newfield="${i}" ${i===0?"":"hidden"}><input class="input" name="title${i}" maxlength="120" placeholder="Ex. Avoir mon semestre avec mention"></div>
+    <div class="field" data-newfield="${i}" ${i===0?"":"hidden"}><input class="input" name="title${i}" maxlength="120" placeholder="Ex. Valider mon semestre"></div>
     ${aiRemote() ? `<button type="button" class="btn sm ghost" data-act="aiPlan" data-slot="${i}" data-detail="${i}" ${i===0?"":"hidden"} style="padding:0;margin:-4px 0 10px">${ICON.spark.replace("<svg",'<svg width="16" height="16"')}Remplir les étapes et actions avec ${COACH_NAME}</button>` : ""}
     <div class="field" data-detail="${i}" ${i===0?"":"hidden"}><label>Grandes étapes, une par ligne</label><textarea class="input" name="steps${i}" placeholder="Rattraper les cours en retard&#10;Faire toutes les annales&#10;Réviser les partiels"></textarea>
       <span class="sub" style="font-size:12.5px">Elles sont réparties automatiquement sur les 13 semaines.</span></div>
@@ -4633,27 +5083,31 @@ function addMenuSheet(){
       ${activeCycle() ? tile("nav", ICON.spark, "Mode 90 jours", "Voir ton cycle en cours", 'data-view="cycle"') : tile("newCycle", ICON.spark, "Mode 90 jours", "Lancer un cycle de 3 objectifs")}
       ${tile("focusOpen", ICON.timer, "Focus", "Un minuteur pour te concentrer")}
       ${new Date().getHours() < 15 ? tile("ritOpen", ICON.sun, "Prépare ta journée", "Énergie et 3 priorités", 'data-k="am"') : tile("ritOpen", ICON.moon, "Bilan du soir", "Ranger ta journée", 'data-k="pm"')}
-      ${tile("cdNew", ICON.timer, "Compte à rebours", "Les jours avant une date")}
+      ${tile("cdNew", ICON.hourglass, "Compte à rebours", "Les jours avant une date")}
       ${tile("letterNew", ICON.mail, "Lettre à toi-même", "À ouvrir plus tard")}
     </div>`);
 }
-function newTaskSheet(date){
-  const d = date && date >= today() ? date : today(), qa = S.ui.qa;
-  openSheet(`<h3>Nouvelle tâche</h3><form data-form="newTask">
-    <div class="field"><label for="n-t">Quoi ?</label><input id="n-t" class="input" name="title" required maxlength="140" placeholder="Ex. Monter la vidéo YouTube"></div>
-    <div class="field"><span class="label">Quand ?</span><div class="quick-when">
-      <button type="button" class="chip" data-act="ntDate" data-d="0" aria-pressed="${d===today()}">Aujourd'hui</button>
-      <button type="button" class="chip" data-act="ntDate" data-d="1" aria-pressed="${d===addDays(today(),1)}">Demain</button>
-      <input type="date" class="input" name="date" value="${d}" min="${today()}" aria-label="Date"></div></div>
-    <div class="field"><span class="label">Effort</span><div class="seg">${EFFORTS.map(e => `<label><input type="radio" name="effort" value="${e.v}" ${e.v===(qa.effort||2)?"checked":""}>${e.label}</label>`).join("")}</div></div>
-    <div class="field"><span class="label">Moment</span><div class="seg"><label><input type="radio" name="moment" value="" checked>Quand je peux</label>${MOMENTS.map(m => `<label><input type="radio" name="moment" value="${m.id}">${m.label}</label>`).join("")}</div></div>
-    <div class="grid2"><div class="field"><label for="n-do">Domaine</label><select id="n-do" class="input" name="domainId">${domainOptions(qa.domainId)}</select></div>
-      <div class="field"><label for="n-g">Objectif</label><select id="n-g" class="input" name="goalId">${goalOptions("")}</select></div></div>
-    <div class="grid2"><div class="field"><label for="n-r">Répétition</label><select id="n-r" class="input" name="repeat">${REPEATS.map(r => `<option value="${r.id}">${r.label}</option>`).join("")}</select></div>
-      <div class="field"><label for="n-du">Durée (min)</label><input id="n-du" type="number" min="0" max="600" step="5" class="input" name="duration" placeholder="Facultatif"></div></div>
-    <label class="row toggle-row"><input type="checkbox" name="top"><div class="row-main"><div class="row-title">Priorité du jour</div><div class="meta"><span>3 maximum par jour</span></div></div><i class="star">${ICON.star}</i></label>
+function newTaskSheet(date, title = ""){
+  const t0 = today(), t1 = addDays(t0, 1), d = date && date >= t0 ? date : t0, qa = S.ui.qa, other = d !== t0 && d !== t1;
+  const effIc = n => `<span class="eff-ic" aria-hidden="true">${[1,2,3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+  openSheet(`<h3>Nouvelle tâche</h3><form data-form="newTask" class="nt">
+    <input id="n-t" class="input nt-title" name="title" required maxlength="140" placeholder="Qu'est-ce que tu dois faire ?" aria-label="Quoi ?" value="${esc(title)}">
+    <div class="field nt-sec"><span class="label">Quand</span><div class="quick-when nt-when">
+      <button type="button" class="chip" data-act="ntDate" data-d="0" aria-pressed="${d === t0}">Aujourd'hui</button>
+      <button type="button" class="chip" data-act="ntDate" data-d="1" aria-pressed="${d === t1}">Demain</button>
+      <label class="chip nt-pick" aria-pressed="${other}">${ICON.week}<span>${other ? esc(fmtShort(d)) : "Autre jour"}</span><input type="date" name="date" value="${d}" min="${t0}" aria-label="Choisir un jour"></label>
+    </div></div>
+    <div class="field nt-sec"><span class="label">Effort</span><div class="seg nt-eff">${EFFORTS.map(e => `<label><input type="radio" name="effort" value="${e.v}" ${e.v === (qa.effort || 2) ? "checked" : ""}>${effIc(e.v)}${e.label}</label>`).join("")}</div></div>
+    <div class="field nt-sec"><span class="label">Moment</span><div class="seg"><label><input type="radio" name="moment" value="" checked>Quand je peux</label>${MOMENTS.map(m => `<label><input type="radio" name="moment" value="${m.id}">${m.label}</label>`).join("")}</div></div>
+    <div class="field nt-sec"><span class="label">Domaine</span>${domainChips(qa.domainId)}</div>
+    <label class="nt-top"><input type="checkbox" name="top"><span class="nt-star">${ICON.star}</span><span class="grow"><b>Priorité du jour</b><small>En haut de ta liste, 3 maximum par jour</small></span></label>
+    <details class="nt-more"><summary>Plus d'options<small>objectif, répétition, durée</small></summary>
+      <div class="field"><label for="n-g">Objectif lié</label><select id="n-g" class="input" name="goalId">${goalOptions("")}</select></div>
+      <div class="field"><label for="n-r">Répétition</label><select id="n-r" class="input" name="repeat">${REPEATS.map(r => `<option value="${r.id}">${r.label}</option>`).join("")}</select></div>
+      <div class="field"><span class="label">Durée</span><div class="quick-when nt-dur">${[15,30,60].map(m => `<button type="button" class="chip" data-act="ntDur" data-m="${m}" aria-pressed="false">${m === 60 ? "1 h" : m + " min"}</button>`).join("")}<input type="number" min="0" max="600" step="5" class="input" name="duration" placeholder="Autre (min)" aria-label="Durée en minutes"></div></div>
+    </details>
     ${sheetFooter(null, "", "Ajouter")}</form>`);
-  setTimeout(() => $("#n-t")?.focus(), 320);
+  if (!title) setTimeout(() => $("#n-t")?.focus(), 320);
 }
 function scoreSheet(){
   const st = dayStats(today()), p = st.parts, v = x => x ? `${Math.round(x.earned)}/${x.max}` : "pas compté aujourd'hui";
@@ -4903,7 +5357,7 @@ function searchResults(q){
 }
 function searchSheet(){
   openSheet(`<h3>Rechercher</h3>
-    <div class="search-box">${ICON.search}<input id="searchQ" class="input" type="search" placeholder="Tâche, objectif, habitude, journal…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></div>
+    <div class="search-box">${ICON.search}<input id="searchQ" class="input" type="search" placeholder="Tâche, habitude, journal…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher"></div>
     <div id="searchRes" class="search-res">${searchResults("")}</div>`);
   setTimeout(() => $("#searchQ")?.focus(), 260);
 }
@@ -5316,6 +5770,9 @@ document.addEventListener("click", e => {
     case "coach": AI.detect().then(() => { if (AI.mode()) withAIConsent(coachSheet); else coachSheet(); }); break;
     case "coachAsk": if (AI.mode()) withAIConsent(() => coachSend(el.dataset.q)); else coachSend(el.dataset.q); break;
     case "coachClear": COACH.msgs = []; keepSheet(coachSheet); break;
+    case "noraAddTask": { const tk = M.addTask({title:el.dataset.title, date:el.dataset.day || today(), moment:el.dataset.mo || ""}); render();
+      COACH.msgs.push({role:"assistant", content:`C'est ajouté${tk.date === today() ? " pour aujourd'hui" : tk.date === addDays(today(),1) ? " pour demain" : ` pour le ${fmtShort(tk.date)}`} : **« ${tk.title} »**.`, chips:["Je fais quoi maintenant ?", "Aide-moi à organiser demain"], fresh:true});
+      keepSheet(coachSheet); break; }
     case "noraPostpone": { const t = today(), list = Object.values(S.tasks).filter(x => !x.done && !x.repeat && x.date < t && x.date >= addDays(t,-7));
       list.forEach(x => M.updateTask(x.id, {date:addDays(t,1)})); render();
       COACH.msgs.push({role:"assistant", content: list.length ? `C'est fait : ${list.length} tâche${list.length>1?"s":""} déplacée${list.length>1?"s":""} à demain. Demain matin, garde seulement celles qui comptent vraiment.` : "Il n'y a plus de tâche en retard.", chips:["Je fais quoi maintenant ?"], fresh:true});
@@ -5398,7 +5855,7 @@ Horizon : ${horizonLabel(g.horizon)}${g.targetDate?`, échéance ${g.targetDate}
     case "pinDel": pinBuf = pinBuf.slice(0,-1); renderLock(); break;
     case "pinForgot": confirmDelete("Code oublié ?", "Sans le code, la seule solution est d'effacer toutes les données de cet appareil. Tu pourras ensuite importer une sauvegarde.", wipeAll, "Tout effacer"); break;
     // Aujourd'hui
-    case "toggleQuick": S.ui.quickOpen = !S.ui.quickOpen; render(); $("#quickAdd input[name=title]")?.focus(); break;
+    case "toggleQuick": { const tt = ($("#quickAdd input[name=title]")?.value || "").trim(); S.ui.quickOpen = false; newTaskSheet(S.ui.qa.date || today(), tt); if ($("#quickAdd input[name=title]")) $("#quickAdd input[name=title]").value = ""; break; }
     case "qaDate": S.ui.qa.date = addDays(today(), Number(el.dataset.d)); render(); $("#quickAdd input[name=title]")?.focus(); break;
     case "toggleDone": S.ui.showDone = !S.ui.showDone; render(); break;
     case "toggleOverdue": S.ui.showAllOverdue = !S.ui.showAllOverdue; render(); break;
@@ -5498,7 +5955,12 @@ Horizon : ${horizonLabel(g.horizon)}${g.targetDate?`, échéance ${g.targetDate}
     case "addTask": newTaskSheet(el.dataset.day); break;
     case "addWeekObj": { const cur = weekStart(today()), sl = freeSlot(cur); if (sl === null){ toast("Les 4 cases de la semaine sont remplies"); go("weeks"); } else weekCellSheet(cur, sl); break; }
     case "ntDate": { const inp = el.closest("form").querySelector("[name=date]"); inp.value = addDays(today(), Number(el.dataset.d));
-      el.closest(".quick-when").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === el)); break; }
+      el.closest(".quick-when").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === el));
+      const pk = el.closest("form").querySelector(".nt-pick span"); if (pk) pk.textContent = "Autre jour"; break; }
+    case "domNew": { el.hidden = true; el.insertAdjacentHTML("beforebegin", `<span class="dom-new"><input class="input" maxlength="40" placeholder="Nom du domaine" aria-label="Nom du nouveau domaine"><button type="button" class="btn sm primary" data-act="domAdd">Ajouter</button></span>`); el.previousElementSibling.querySelector("input").focus(); break; }
+    case "domAdd": domAddInline(el.closest(".dom-chips")); break;
+    case "ntDur": { const inp = el.closest("form").querySelector("[name=duration]"), on = el.getAttribute("aria-pressed") !== "true";
+      el.parentElement.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", on && c === el)); inp.value = on ? el.dataset.m : ""; break; }
     case "progTab": S.ui.progTab = el.dataset.t; render(); window.scrollTo(0,0); break;
     case "editGoal": goalSheet(id); break;
     case "goalDetail": goalDetailSheet(id); break;

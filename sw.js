@@ -1,6 +1,6 @@
 // LifeOS : fonctionnement hors connexion.
 // À chaque mise à jour de l'appli, change le numéro de version ci-dessous.
-const CACHE = "lifeos-v27";
+const CACHE = "lifeos-v30";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
